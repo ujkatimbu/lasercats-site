@@ -3,6 +3,7 @@
 Lasercats Studio sitesinin dosyaları.
 
 - Site kendini bu depodan günceller: sunucudaki `guncelle.php`, `surum.txt` değişince yeni dosyaları alır.
+- `oyun/` klasörü ana sayfadaki kediyi dürtünce açılan oyundur.
 - `surum.txt` değişmeden hiçbir şey yayına girmez.
-- Filmler (`assets/*.mp4`) sunucuda durur, burada yoktur.
+- Eski filmler (`assets/*.mp4`) sunucuda durur; yeni eklenenler buradan gider.
 - Buraya şifre, panel ayarı ya da yayınlanmamış iş konmaz.

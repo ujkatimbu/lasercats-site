@@ -86,6 +86,29 @@ section{padding-block:clamp(56px,8vw,112px)}
 .hero-cat{overflow:hidden;aspect-ratio:1920/1080;margin-bottom:-16.67vw;margin-top:clamp(8px,2vw,24px);position:relative}
 .hero-cat img{width:100%;height:100%;object-fit:cover;object-position:50% 0;will-change:translate}
 [data-par]{will-change:translate}
+/* the button rides at the bottom of the screen until the cat arrives, then it stays on its forehead */
+.poke-rail{position:absolute;inset:0;z-index:3;pointer-events:none;padding-bottom:29vw;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.poke{position:sticky;bottom:clamp(20px,4vh,40px);pointer-events:auto;font-family:var(--display);font-weight:800;font-stretch:112%;font-size:17px;line-height:1.2;min-height:48px;padding:12px 24px;border:0;border-radius:999px;background:var(--lime);color:var(--ink);box-shadow:0 6px 22px rgba(7,8,6,.28);transition:background .15s,transform .15s,opacity .25s;animation:pokeme 5.2s 2.4s infinite}
+.poke:hover{background:var(--laser);color:var(--paper);transform:translateY(-3px)}
+.poke.wait{animation:pokewait .5s infinite alternate}
+@keyframes pokeme{0%,86%,100%{rotate:0deg}89%{rotate:-4deg}92%{rotate:4deg}95%{rotate:-3deg}98%{rotate:2deg}}
+@keyframes pokewait{to{opacity:.55}}
+.hero-cat{cursor:pointer}
+/* while the game is open the page holds its breath */
+.oyun{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;color-scheme:light;background:transparent;visibility:hidden}
+.oyun.on{visibility:visible}
+.top{transition:transform .45s cubic-bezier(.6,0,.9,.4)}
+.playing .top{transform:translateY(-115%)}
+.playing .poke{opacity:0;pointer-events:none;animation:none}
+.playing .hero-cat.gone{visibility:hidden}
+.playing #dot,.playing #ring,.playing #trail,.playing #cat{visibility:hidden!important}
+.hero h1 i{display:inline-block;font-style:normal}
+.burning h1 i,.burning .cities,.burning .three{animation:burn 1.2s both linear;animation-delay:calc(var(--d,300)*.72ms + .62s)}
+.ash h1,.ash .lede{visibility:hidden}
+.arriving h1 i{animation:arrive .7s both cubic-bezier(.2,.9,.2,1);animation-delay:calc(var(--d,300)*.6ms)}
+.arriving .cities,.arriving .three{animation:arrive .7s .35s both cubic-bezier(.2,.9,.2,1)}
+@keyframes burn{0%{color:inherit;animation-timing-function:ease-out}10%{color:#fff;text-shadow:0 0 18px var(--laser),0 0 4px var(--laser)}26%{color:#ff5a30;transform:none;filter:blur(0);opacity:1;animation-timing-function:cubic-bezier(.3,0,.6,.4)}48%{color:#8fd012;transform:translate(calc(var(--tx,0px)*-.05),calc(var(--ty,0px)*-.05)) rotate(calc(var(--r,20deg)*.2)) scale(1.06);opacity:1;filter:blur(0);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{color:#d8ff6a;transform:translate(var(--tx,0px),var(--ty,30vh)) rotate(var(--r,20deg)) scale(.05);opacity:0;filter:blur(5px)}}
+@keyframes arrive{from{opacity:0;filter:blur(9px);transform:translateY(26px)}}
 .hero-cat::after{z-index:1;content:"";position:absolute;inset:auto 0 0 0;height:24%;background:linear-gradient(transparent,var(--ink))}
 
 /* ---------- films ---------- */
@@ -289,6 +312,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       </div>
     </div>
     <div class="hero-cat"><img data-par="top:.32:.26" src="assets/hero-cat.jpg" alt="Yeşil kulaklı siyah bir kedinin silueti"></div>
+    <div class="poke-rail"><button class="poke" id="poke" type="button" lang="en" aria-label="Poke the cat: play the Lasercats game">Poke the cat</button></div>
   </section>
 
   <section>
@@ -311,36 +335,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           <div class="meta"><h3><span class="num">02</span>A101 — GÜCÜMÜZ 101</h3><span class="tag" lang="en">Hybrid Production</span></div>
         </article>
         <article class="film">
+          <video controls playsinline preload="none" poster="assets/milli-piyango-100-yil.jpg" src="assets/milli-piyango-100-yil.mp4"></video>
+          <div class="meta"><h3><span class="num">03</span>MİLLİ PİYANGO — 100. YIL</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
+        </article>
+        <article class="film">
           <video controls playsinline preload="none" poster="assets/mediamarkt-app.jpg" src="assets/mediamarkt-app.mp4"></video>
-          <div class="meta"><h3><span class="num">03</span>MEDIAMARKT APP</h3><span class="tag" lang="en">Hybrid Production</span></div>
+          <div class="meta"><h3><span class="num">04</span>MEDIAMARKT APP</h3><span class="tag" lang="en">Hybrid Production</span></div>
         </article>
         <article class="film">
           <video controls playsinline preload="none" poster="assets/iste-degil-okulda.jpg" src="assets/iste-degil-okulda.mp4"></video>
-          <div class="meta"><h3><span class="num">04</span>İŞTE DEĞİL OKULDA</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
+          <div class="meta"><h3><span class="num">05</span>İŞTE DEĞİL OKULDA</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
         </article>
         <article class="film">
           <video controls playsinline preload="none" poster="assets/unibaby-cografya.jpg" src="assets/unibaby-cografya.mp4"></video>
-          <div class="meta"><h3><span class="num">05</span>UNI BABY — COĞRAFYA</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
+          <div class="meta"><h3><span class="num">06</span>UNI BABY — COĞRAFYA</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
         </article>
         <article class="film">
           <video controls playsinline preload="none" poster="assets/ulker-metro.jpg" src="assets/ulker-metro.mp4"></video>
-          <div class="meta"><h3><span class="num">06</span>ÜLKER — METRO</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
+          <div class="meta"><h3><span class="num">07</span>ÜLKER — METRO</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
         </article>
         <article class="film">
           <video controls playsinline preload="none" poster="assets/allianz-bes.jpg" src="assets/allianz-bes.mp4"></video>
-          <div class="meta"><h3><span class="num">07</span>ALLIANZ BES</h3><span class="tag ai" lang="en">%100 AI · Desktop Production</span></div>
+          <div class="meta"><h3><span class="num">08</span>ALLIANZ BES</h3><span class="tag ai" lang="en">%100 AI · Desktop Production</span></div>
         </article>
         <article class="film">
           <video controls playsinline preload="none" poster="assets/fiat-23-nisan.jpg" src="assets/fiat-23-nisan.mp4"></video>
-          <div class="meta"><h3><span class="num">08</span>FIAT — 23 NİSAN</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
+          <div class="meta"><h3><span class="num">09</span>FIAT — 23 NİSAN</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
         </article>
         <article class="film">
           <video controls playsinline preload="none" poster="assets/yapi-kredi-world-35.jpg" src="assets/yapi-kredi-world-35.mp4"></video>
-          <div class="meta"><h3><span class="num">09</span>YAPI KREDİ WORLD — 35 YAŞINDA</h3><span class="tag" lang="en">Hybrid Production</span></div>
+          <div class="meta"><h3><span class="num">10</span>YAPI KREDİ WORLD — 35 YAŞINDA</h3><span class="tag" lang="en">Hybrid Production</span></div>
         </article>
         <article class="film">
           <video controls playsinline preload="none" poster="assets/zeynel-ey-ask-eri.jpg" src="assets/zeynel-ey-ask-eri.mp4"></video>
-          <div class="meta"><h3><span class="num">10</span>ZEYN'EL — EY AŞK ERİ</h3><span class="tag" lang="en">Music Video</span></div>
+          <div class="meta"><h3><span class="num">11</span>ZEYN'EL — EY AŞK ERİ</h3><span class="tag" lang="en">Music Video</span></div>
         </article>
       </div>
     </div>
@@ -742,6 +770,59 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* ---------- poke the cat: the game lies over this page and starts from the very cat that is on it ---------- */
+(function(){
+  var root = document.documentElement, hero = document.querySelector('.hero'), pic = hero.querySelector('.hero-cat'), img = pic.querySelector('img'), btn = document.getElementById('poke'), h1 = hero.querySelector('h1'), frame = null, busy = false;
+  function load(){
+    if (frame) return; frame = document.createElement('iframe'); frame.className = 'oyun'; frame.title = 'Lasercats: The Brief Burner'; frame.allow = 'autoplay'; frame.tabIndex = -1; frame.src = 'oyun/index.html?v=2026.12.26-1'; document.body.appendChild(frame);
+  }
+  function game(){ try { return frame.contentWindow.LCEMBED } catch (e) { return null } }
+  function box(){ var b = img.getBoundingClientRect(); return {x: b.left, y: b.top, w: b.width}; }
+  /* letters that can burn one by one; the page gets its own markup back afterwards */
+  function letters(){
+    if (h1._plain != null) return; h1._plain = h1.innerHTML; var n = 0;
+    h1.querySelectorAll('span').forEach(function(sp){ var t = sp.textContent; sp.setAttribute('aria-label', t); sp.innerHTML = ''; Array.from(t).forEach(function(ch){ var i = document.createElement('i'); i.setAttribute('aria-hidden', 'true'); i.textContent = ch; i.style.setProperty('--d', 150 + (n++) * 16 + Math.floor(Math.random() * 90)); i.style.setProperty('--r', Math.floor(Math.random() * 140 - 70) + 'deg'); sp.appendChild(i); }); });
+  }
+  function whole(){ if (h1._plain != null) { h1.innerHTML = h1._plain; h1._plain = null; } }
+  function aim(){
+    var b = box(), ex = b.x + b.w * .618, ey = b.y + b.w * .239;
+    hero.querySelectorAll('h1 i, .cities, .three').forEach(function(e){ var q = e.getBoundingClientRect(); e.style.setProperty('--tx', (ex - q.left - q.width / 2).toFixed(0) + 'px'); e.style.setProperty('--ty', (ey - q.top - q.height / 2).toFixed(0) + 'px'); });
+  }
+  /* bring the cat into the picture first: its eyes a little below the middle */
+  function frameUp(then){
+    var b = box(), vh = window.innerHeight, soft = matchMedia('(prefers-reduced-motion: reduce)').matches, want = b.y + b.w * .239 - vh * .66, from = window.scrollY, to = Math.max(0, from + want * (want > 0 ? 1.0 : 1)), t0 = performance.now(), d = soft || Math.abs(to - from) < 6 ? 0 : Math.min(620, 260 + Math.abs(to - from) * .5);
+    root.style.scrollBehavior = 'auto';
+    (function step(){ var u = d ? Math.min(1, (performance.now() - t0) / d) : 1, e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; window.scrollTo(0, from + (to - from) * e);
+      if (u < 1) return requestAnimationFrame(step);
+      /* the picture drifts while the page moves, so look once more */
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ var c = box(), off = c.y + c.w * .239 - vh * .66; if (!step.again && Math.abs(off) > 12 && window.scrollY + off > 0) { step.again = 1; from = window.scrollY; to = Math.max(0, from + off * 1.25); t0 = performance.now(); d = soft ? 0 : 260; return step(); } root.style.scrollBehavior = ''; then(); }); });
+    })();
+  }
+  function start(){
+    if (busy) return; busy = true; load(); btn.classList.add('wait'); var g = game(); if (g) g.audio();
+    document.querySelectorAll('video').forEach(function(v){ v.pause(); });
+    var t0 = performance.now();
+    frameUp(function wait(){
+      g = game(); if (!g || !g.ready()) { if (performance.now() - t0 > 15000) { busy = false; btn.classList.remove('wait'); return; } return setTimeout(wait, 60); }
+      btn.classList.remove('wait'); letters(); aim(); root.classList.add('playing'); hero.classList.add('burning'); frame.classList.add('on'); frame.contentWindow.focus(); g.poke(); g.draw(); pic.classList.add('gone');
+      setTimeout(function(){ if (busy) { hero.classList.remove('burning'); hero.classList.add('ash'); } }, 2600);
+    });
+  }
+  window.LCSITE = {
+    paper: getComputedStyle(root).getPropertyValue('--paper').trim() || '#f2ebe2', anchor: box,
+    back: function(){ whole(); letters(); hero.classList.remove('ash', 'burning'); hero.classList.add('arriving'); },
+    end: function(){ pic.classList.remove('gone'); root.classList.remove('playing'); frame.classList.remove('on'); busy = false; btn.focus({preventScroll: true}); setTimeout(function(){ if (!busy) { hero.classList.remove('arriving'); whole(); } }, 900); }
+  };
+  btn.addEventListener('click', start); pic.addEventListener('click', start);
+  /* it waits at the side of the headline and slides onto the forehead when the cat comes up */
+  var asked = false;
+  function glide(){ asked = false; var far = hero.getBoundingClientRect().bottom - window.innerWidth * .29 - btn.getBoundingClientRect().bottom, u = window.innerWidth > 860 ? Math.max(0, Math.min(1, (far - 40) / 260)) : 0; btn.style.translate = (u * u * (3 - 2 * u) * window.innerWidth * .30).toFixed(1) + 'px 0'; btn.style.visibility = window.innerHeight < 480 && far > 40 ? 'hidden' : ''; }
+  function ask(){ if (!asked) { asked = true; requestAnimationFrame(glide); } }
+  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); addEventListener('hashchange', function(){ setTimeout(ask, 60); }); addEventListener('load', ask); glide();
+  [btn, pic].forEach(function(e){ ['pointerenter', 'touchstart', 'focus'].forEach(function(t){ e.addEventListener(t, load, {passive: true, once: true}); }); });
 })();
 </script>
 <script>

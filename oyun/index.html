@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Lasercats: The Brief Burner</title>
+<meta name="claude:search" content="A fast side-scrolling platform runner for the Lasercats Studio home page, in English. Click the big black cat and the hero turns into a painted game: a small cat with a laser gun runs through an advertising week, from misty overgrown Istanbul and an enchanted Vienna fairground to a Lisbon sunset, a molten pitch factory and moonlit Vienna, burning briefs, revisions, emails, sticky notes and client clichés, with a mega laser after twenty clean hits.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Slab;src:url(fonts/slab.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Lucky;src:url(fonts/lucky.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Roman;src:url(fonts/cinzel.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Pomp;src:url(fonts/serif.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Rush;src:url(fonts/kalam.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Typer;src:url(fonts/elite.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Shout;src:url(fonts/bangers.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Kid;src:url(fonts/patrick.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Pixel;src:url(fonts/vt.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light;--ink:#050603;--paper:#f3ece3;--lime:#84ef00;--laser:#ff2a1f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif}
+#lc{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;background:var(--paper)}
+#lc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.big{font-weight:900;font-stretch:118%;text-transform:uppercase;letter-spacing:-.02em;line-height:1.06;margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--laser);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="lc">
+  <canvas id="cv" aria-hidden="true"></canvas>
+
+  <style>
+  .hero{position:absolute;inset:0;pointer-events:none;transition:opacity .4s 2.2s}
+  .hero header{height:64px;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,56px);transition:transform .45s .6s cubic-bezier(.6,0,.9,.4)}
+  .hero header img{height:40px;display:block}
+  .copy{padding:clamp(20px,4.4vh,48px) clamp(18px,4vw,56px);display:flex;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;align-items:flex-start}
+  .copy h1{font-size:min(5.9vw,10vh)}
+  .copy h1>span{display:block;white-space:nowrap}
+  .copy h1 i{display:inline-block;font-style:normal}
+  .lede{font-size:clamp(16px,1.6vw,24px);font-weight:800;font-stretch:112%;text-transform:uppercase;line-height:1.35}
+  .lede b{background:var(--lime);padding:0 .25em;display:table;margin-top:.22em}
+  #poke{position:absolute;left:0;right:0;bottom:0;height:44%;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:clamp(20px,5vh,46px)}
+  #poke span{background:var(--lime);color:var(--ink);font-weight:800;font-stretch:112%;font-size:17px;padding:12px 22px;border-radius:99px;transition:transform .15s,background .15s}
+  #poke:hover span{background:var(--paper);transform:translateY(-3px)}
+  #lc:not([data-s=hero]) #poke{display:none}
+  #lc[data-s=intro] .hero header{transform:translateY(-110%)}
+  #lc[data-s=intro] .copy h1 i{animation:burn 1.2s both linear;will-change:transform,filter,opacity;animation-delay:calc(var(--d)*.72ms + .62s)}
+  #lc[data-s=intro] .lede{animation:burn 1.1s 1.02s both linear}
+  #lc:not([data-s=hero]):not([data-s=intro]) .hero{display:none}
+  .emb,.emb body,.emb #lc{background:transparent}
+  .emb .hero,.emb #poke{display:none!important}
+  @keyframes burn{0%{color:inherit;animation-timing-function:ease-out}10%{color:#fff;text-shadow:0 0 18px var(--laser),0 0 4px var(--laser)}26%{color:#ff5a30;transform:none;filter:blur(0);opacity:1;animation-timing-function:cubic-bezier(.3,0,.6,.4)}48%{color:#b8f03a;transform:translate(calc(var(--tx,0px)*-.05),calc(var(--ty,0px)*-.05)) rotate(calc(var(--r,20deg)*.2)) scale(1.06);opacity:1;filter:blur(0);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{color:#d8ff6a;transform:translate(var(--tx,0px),var(--ty,30vh)) rotate(var(--r,20deg)) scale(.05);opacity:0;filter:blur(5px)}}
+  /* and back again */
+  #lc.back .hero header{animation:down .7s .1s both cubic-bezier(.2,.8,.2,1)}
+  #lc.back .copy h1 i{animation:arrive .7s both cubic-bezier(.2,.9,.2,1);animation-delay:calc(var(--d)*.7ms)}
+  #lc.back .lede,#lc.back #poke span{animation:arrive .7s .45s both cubic-bezier(.2,.9,.2,1)}
+  @keyframes down{from{transform:translateY(-110%)}}
+  @keyframes arrive{from{opacity:0;filter:blur(9px);transform:translateY(26px)}}
+  @media (max-height:460px){.copy h1{font-size:min(5.9vw,8.4vh)}.lede{font-size:14px}#poke{padding-bottom:12px}}
+  @media (max-width:760px){.copy h1{font-size:min(9.2vw,7vh)}}
+  </style>
+  <div class="hero">
+    <header><img src="assets/logo-light.png" alt="Lasercats"></header>
+    <div class="copy"><h1 class="big" id="h1"></h1><div class="lede" id="lede"></div></div>
+  </div>
+  <button id="poke" type="button"><span id="pokeT"></span></button>
+
+  <style>
+  .ctl{position:absolute;top:14px;right:14px;display:none;gap:8px}
+  #lc[data-s=play] .ctl,#lc[data-s=pick] .ctl{display:flex}
+  #lc[data-s=pick] #pau{display:none}
+  .picks{position:absolute;inset:0;display:none}
+  #lc[data-s=pick] .picks{display:flex}
+  .picks.tall{flex-direction:column}
+  .picks button{flex:1;background:none;border:0;cursor:pointer;outline:none;color:transparent;font-size:1px}
+  .ctl button{width:44px;height:44px;border-radius:50%;background:rgba(28,18,10,.6);color:var(--paper);display:grid;place-items:center}
+  .ctl button:hover{background:var(--lime);color:var(--ink)}
+  .ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .sheet{position:absolute;inset:0;display:none;place-items:center;padding:18px;background:rgba(5,6,3,.55)}
+  .sheet.on{display:grid}
+  .card{width:min(560px,100%);max-height:100%;overflow:auto;background:var(--paper);padding:clamp(22px,5vw,40px);border-radius:18px;box-shadow:10px 10px 0 var(--lime);rotate:-1.2deg;touch-action:auto}
+  .card h2{font-size:clamp(28px,6.4vw,46px)}
+  .card p{margin:12px 0 0;font-size:17px;font-weight:500}
+  .stats{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr) minmax(0,1.05fr) minmax(0,.8fr);gap:14px;margin:22px 0}
+  .stats div{font-size:14px;line-height:1.25}
+  .stats b{display:block;font-weight:900;font-stretch:118%;font-size:clamp(23px,5.4vw,36px);line-height:1.1}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .go{background:var(--lime);font-weight:800;border-radius:99px;min-height:48px;padding:10px 22px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+  .go:hover{background:var(--ink);color:var(--paper)}
+  .go.alt{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
+  .go.alt:hover{background:var(--ink)}
+  @media (max-width:520px){.stats{grid-template-columns:1fr 1fr}}
+  @media (max-height:460px){.card{padding:18px 24px}.stats{margin:10px 0}.card h2{font-size:26px}.card p{margin-top:6px;font-size:15px}}
+  </style>
+  <div class="picks" id="picks" role="group"><button id="pk1" type="button"></button><button id="pk0" type="button"></button></div>
+  <div class="ctl">
+    <button id="snd" type="button"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path id="sndw" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>
+    <button id="pau" type="button"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+    <button id="cls" type="button"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet" id="over" role="dialog" aria-modal="true" aria-labelledby="oh"><div class="card">
+    <h2 class="big" id="oh"></h2><p id="op"></p><div class="stats" id="os"></div>
+    <div class="row"><button class="go" id="again" type="button"></button><a class="go alt" id="mail" href="mailto:tolga@lasercats.studio"></a><button class="go alt" id="swap" type="button"></button><button class="go alt" id="home" type="button"></button></div>
+  </div></div>
+  <div class="sheet" id="pause" role="dialog" aria-modal="true" aria-labelledby="ph"><div class="card">
+    <h2 class="big" id="ph"></h2><p id="pp"></p><div class="row" style="margin-top:20px"><button class="go" id="resume" type="button"></button></div>
+  </div></div>
+</div>
+<script src="words.js?v=2026.12.26-1"></script>
+<script src="rig.js?v=2026.12.26-1"></script>
+<script src="puppets.js?v=2026.12.26-1"></script>
+<script src="scene.js?v=2026.12.26-1"></script>
+<script src="cat.js?v=2026.12.26-1"></script>
+<script src="sound.js?v=2026.12.26-1"></script>
+<script src="game.js?v=2026.12.26-1"></script>
+</body>
+</html>
