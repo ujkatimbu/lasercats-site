@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lasercats Studio</title>
+<meta name="description" content="Lasercats Studio — bağımsız yaratıcı prodüksiyon stüdyosu. İstanbul + Viyana + Lisbon.">
+<meta name="theme-color" content="#070806">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lasercats Studio">
+<meta property="og:description" content="Bağımsız yaratıcı prodüksiyon stüdyosu. İstanbul + Viyana + Lisbon.">
+<meta property="og:url" content="https://lasercats.studio/">
+<meta property="og:image" content="https://lasercats.studio/assets/hero-cat.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a black studio wall with one cream poster (the hero) taped on top;
+   heavy wide grotesque headlines like the logo, mono slate labels like the Instagram cards.
+   Single theme on purpose: the brand is black + cat-eye green. */
+:root{
+  color-scheme: dark;
+  --ink:#070806;        /* page */
+  --ink-2:#11130f;      /* raised panels */
+  --line:#262a22;       /* hairlines, green-biased grey */
+  --paper:#f2ebe2;      /* cream of the deck cover */
+  --mute:#9aa093;       /* secondary text */
+  --lime:#84ef00;       /* cat eyes */
+  --laser:#ff2a1f;      /* the pointer only */
+  --display:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --gutter:clamp(18px,4vw,56px);
+  --max:1240px;
+}
+*{box-sizing:border-box}
+html{height:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100%;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+html.laser-on, html.laser-on *{cursor:none !important}
+
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.mute{color:var(--mute)}
+.display{font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;line-height:.9;letter-spacing:-.02em}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(7,8,6,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;flex:none}
+.brand img{height:40px;width:auto}
+.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.tabs a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:9px 14px;border-radius:999px;color:var(--mute);border:1px solid transparent;transition:color .15s,border-color .15s,background .15s}
+.tabs a:hover{color:var(--paper);border-color:var(--line)}
+.tabs a[aria-current="page"]{color:var(--ink);background:var(--lime)}
+.lang{font-family:var(--mono);font-size:12px;letter-spacing:.08em;padding:8px 13px;border-radius:999px;border:1px solid var(--paper);background:none;color:var(--paper)}
+.lang:hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.ig-link{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-decoration:none;color:var(--mute);white-space:nowrap}
+.ig-link:hover{color:var(--lime)}
+
+/* ---------- views ---------- */
+.view{display:none}
+.view.is-on{display:block}
+section{padding-block:clamp(56px,8vw,112px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,44px)}
+.sec-head h2{font-size:clamp(30px,6vw,76px)}
+.sec-head p{max-width:42ch;color:var(--mute)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--paper);color:var(--ink);padding:0;position:relative}
+.hero + section{position:relative;z-index:1}
+.hero .wrap{padding-top:clamp(40px,7vw,96px);display:flex;flex-direction:column;gap:clamp(18px,2.4vw,30px);position:relative;z-index:2}
+.hero h1{font-size:clamp(28px,9.4vw,120px)}
+.hero h1 span{display:block}
+.hero .lede{display:flex;gap:clamp(18px,4vw,60px);flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+.hero .three{font-family:var(--display);font-weight:800;font-stretch:112%;font-size:clamp(20px,2.6vw,34px);line-height:1.1;text-transform:uppercase}
+.hero .three b{font-weight:800;background:var(--lime);padding:0 .22em;margin-right:.12em;display:inline-block}
+.hero .cities{font-family:var(--display);font-weight:800;font-stretch:112%;font-size:clamp(20px,2.6vw,34px);line-height:1.1;text-transform:uppercase}
+.hero-cat{overflow:hidden;aspect-ratio:1920/1080;margin-bottom:-16.67vw;margin-top:clamp(8px,2vw,24px);position:relative}
+.hero-cat img{width:100%;height:100%;object-fit:cover;object-position:50% 0;will-change:translate}
+[data-par]{will-change:translate}
+.hero-cat::after{z-index:1;content:"";position:absolute;inset:auto 0 0 0;height:24%;background:linear-gradient(transparent,var(--ink))}
+
+/* ---------- films ---------- */
+.films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(18px,2.4vw,32px)}
+.film{display:flex;flex-direction:column;gap:12px}
+.film video{width:100%;aspect-ratio:16/9;background:#000;object-fit:contain;border:1px solid var(--line)}
+.film .meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.film h3 .num{font-family:var(--mono);font-weight:500;font-stretch:100%;font-size:12px;color:var(--lime);margin-right:10px;vertical-align:.25em;letter-spacing:.08em}
+.film h3{font-family:var(--display);font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:clamp(18px,1.9vw,24px);line-height:1.05}
+.feature{position:relative;display:block;margin-bottom:clamp(28px,3.6vw,48px);border:1px solid var(--line);overflow:hidden;background:#000;text-decoration:none;color:var(--paper)}
+.feature img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .3s}
+.feature:hover img{transform:scale(1.025);filter:brightness(1.06)}
+.feature .play{position:absolute;right:clamp(14px,2vw,24px);bottom:clamp(14px,2vw,24px);display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(7,8,6,.82);backdrop-filter:blur(6px);border:1px solid rgba(132,239,0,.45);padding:9px 14px 9px 10px;border-radius:999px}
+.feature .play i{width:26px;height:26px;border-radius:50%;background:var(--lime);display:grid;place-items:center;transition:transform .2s}
+.feature .play i::after{content:"";margin-left:3px;border-left:9px solid #070806;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.feature:hover .play i{transform:scale(1.12)}
+@media (max-width:680px){.feature .play{padding:7px}.feature .play>span{display:none}}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tag.ai{color:var(--lime);border-color:rgba(132,239,0,.45)}
+.sticker{width:clamp(84px,11vw,140px);flex:none}
+
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:13px 18px;border:1px solid var(--paper);color:var(--paper);background:none;border-radius:999px;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn.solid{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn.solid:hover{background:var(--paper);border-color:var(--paper)}
+
+/* ---------- cta ---------- */
+.cta{}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.cta h2{font-size:clamp(30px,6.4vw,88px)}
+
+/* ---------- about ---------- */
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,72px);align-items:end}
+.intro h1{font-size:clamp(30px,6.6vw,84px)}
+.intro .text{display:flex;flex-direction:column;gap:18px;font-size:clamp(17px,1.5vw,20px);max-width:60ch;margin-top:clamp(20px,3vw,36px)}
+.intro .text strong{color:var(--lime);font-weight:600}
+.intro .side{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.worker{position:relative;width:min(100%,320px);aspect-ratio:1038/951;animation:float 5.5s ease-in-out infinite}
+.worker img{position:absolute;inset:0;width:100%;height:100%}
+.worker .paw{animation:tap .26s steps(2,jump-none) infinite alternate}
+.worker .p1{clip-path:polygon(38% 56.8%,51% 56.8%,51% 69%,38% 69%)}
+.worker .p2{clip-path:polygon(29.4% 58.3%,38.5% 58.3%,38.5% 67.3%,29.4% 67.3%);animation-delay:.13s}
+.worker .lid{position:absolute;background:#12140e;border-radius:50%;transform-origin:50% 0;transform:scaleY(0);filter:blur(1.2px);animation:blink 4.6s infinite}
+.worker .lid::after{content:"";position:absolute;left:14%;right:14%;bottom:16%;height:24%;border-bottom:2px solid var(--lime);border-radius:0 0 50% 50%}
+.worker .l1{left:25.4%;top:31.2%;width:9.4%;height:11%;rotate:-12deg}
+.worker .l2{left:40%;top:29.6%;width:11.8%;height:12%;rotate:-8deg}
+.worker .code{position:absolute;left:12%;top:40%;font-family:var(--mono);font-size:12px;color:var(--lime);opacity:0;animation:rise 3.6s linear infinite}
+.worker .c2{left:20%;animation-delay:1.2s}
+.worker .c3{left:6%;animation-delay:2.4s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-12px) rotate(1.2deg)}}
+@keyframes tap{from{transform:translateY(0)}to{transform:translateY(-1.1%)}}
+@keyframes blink{0%,90%{transform:scaleY(0)}92.5%,96.5%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+.layered{position:relative}
+.layered img{display:block;width:100%}
+.layered img + img{position:absolute;inset:0;height:100%}
+.why{position:relative;overflow:hidden;padding-top:calc(clamp(96px,12vw,150px) + 48px)}
+.flyby{position:absolute;top:20px;left:0;width:clamp(108px,13.5vw,170px);animation:flyby 17s linear infinite}
+.flyby .bob{aspect-ratio:253/224;animation:float 3.4s ease-in-out infinite}
+.flyby .head{transform-origin:63.2% 52.5%;animation:peek 5.5s ease-in-out infinite}
+@keyframes flyby{from{transform:translateX(100vw)}to{transform:translateX(-130%)}}
+@keyframes peek{0%,48%{transform:rotate(0)}58%,80%{transform:rotate(13deg)}90%,100%{transform:rotate(0)}}
+.modes-wrap{position:relative}
+.rec-cat{position:absolute;left:0;top:0;width:clamp(96px,11vw,140px);pointer-events:none;z-index:3;transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
+.rec-cat img{width:100%;transform:scaleX(-1)}
+.mode .n,.mode h3{transition:opacity .4s}
+.modes.rec .mode:not(.on) .n,.modes.rec .mode:not(.on) h3{opacity:.45}
+.card{transition:border-color .15s,box-shadow .15s;position:relative}
+.boxcat{position:absolute;right:14px;top:0;pointer-events:none;z-index:2;height:auto}
+.boxcat.bc-a{width:clamp(112px,12.5vw,156px);aspect-ratio:261/163;transform:translateY(-94.6%)}
+.boxcat.bc-b{width:clamp(74px,8.2vw,102px);aspect-ratio:166/246;transform:translateY(-96.2%)}
+.floaty{animation:float 6s ease-in-out infinite}
+.floaty.d2{animation-duration:7s;animation-delay:-2s}
+.floaty.d3{animation-duration:5s;animation-delay:-3.5s}
+
+.why{background:var(--lime);color:var(--ink)}
+.why .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:clamp(20px,4vw,56px);align-items:end}
+.why h2{font-size:clamp(28px,6.5vw,84px)}
+.why h2 small{display:block;font-family:var(--mono);font-weight:500;font-stretch:100%;font-size:13px;letter-spacing:.08em;margin-bottom:16px;line-height:1.4}
+.why-side{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.why-side img{width:clamp(110px,14vw,180px)}
+.why p{font-size:17px;font-weight:500;max-width:38ch}
+
+html[lang="tr"] .display{line-height:1.08}
+html[lang="tr"] .mode h3,html[lang="tr"] .person h3{line-height:1.1}
+html[lang="tr"] .film h3{line-height:1.2}
+html[lang="tr"] .hero .three,html[lang="tr"] .hero .cities{line-height:1.25}
+html[lang="tr"] .hero .three b{margin-bottom:.22em}
+html[lang="en"] .why .wrap{grid-template-columns:1fr}
+html[lang="en"] .why h2{font-size:clamp(22px,6.5vw,90px);text-wrap:wrap}
+html[lang="en"] .contact h1{font-size:clamp(30px,8.4vw,128px);text-wrap:wrap}
+html[lang="en"] .cta h2,html[lang="en"] .intro h1{text-wrap:wrap}
+.modes{list-style:none;margin:0;padding:0}
+.mode{display:grid;grid-template-columns:minmax(0,90px) minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:start;padding-block:clamp(24px,3.4vw,44px)}
+.mode .n{font-family:var(--display);font-weight:900;font-stretch:118%;font-size:clamp(34px,4.6vw,64px);line-height:.85;color:var(--lime)}
+.mode h3{font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(28px,4.2vw,58px);line-height:.92}
+.mode div{display:flex;flex-direction:column;gap:14px;max-width:46ch}
+.mode .who{color:var(--lime)}
+
+.people{display:flex;flex-direction:column}
+.person{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(18px,3.4vw,48px);padding-block:clamp(28px,4vw,48px);align-items:start}
+.person .pic{width:100%;max-width:200px;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.person h3{font-family:var(--display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(32px,4.6vw,60px);line-height:.92;margin:6px 0 16px}
+.person .bio{display:flex;flex-direction:column;gap:12px;max-width:62ch}
+.person .bio p + p{color:var(--mute)}
+
+/* ---------- contact ---------- */
+.contact h1{font-size:clamp(34px,11.4vw,146px)}
+.contact .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(110px,12vw,150px)}
+.card{border:1px solid var(--line);background:var(--ink-2);padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.card .who{color:var(--lime)}
+.card .addr{font-size:18px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.card .addr:hover{color:var(--lime)}
+.copy{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--mute);padding:6px 10px;border-radius:999px;margin-top:auto}
+.copy:hover{color:var(--ink);background:var(--lime);border-color:var(--lime)}
+.contact .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+
+footer{padding-block:26px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute)}
+
+/* ---------- laser + cat ---------- */
+#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:98}
+#dot{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;z-index:100;opacity:0;
+  background:radial-gradient(circle,#fff 0 22%,#ff6a5c 40%,var(--laser) 70%);
+  box-shadow:0 0 6px 2px rgba(255,42,31,.95),0 0 18px 7px rgba(255,42,31,.5),0 0 44px 16px rgba(255,42,31,.22);
+  transition:opacity .2s,width .15s,height .15s,margin .15s}
+#dot.on{opacity:1}
+#dot.big{width:18px;height:18px;margin:-9px 0 0 -9px}
+#ring{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--laser);pointer-events:none;z-index:99;opacity:0}
+#ring.go{animation:ring .45s ease-out}
+@keyframes ring{from{opacity:.9;scale:1}to{opacity:0;scale:5}}
+#cat{position:fixed;left:0;top:0;width:108px;height:108px;margin:-54px 0 0 -54px;pointer-events:none;z-index:97;will-change:transform;transition:opacity .45s}
+#cat .flip{width:100%;height:100%;position:relative;will-change:transform}
+#cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .08s linear;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+#cat .run{position:absolute;left:50%;top:50%;width:124%;aspect-ratio:240/176;transform:translate(-50%,-50%);opacity:0;transition:opacity .12s linear;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+#cat .run i{position:absolute;inset:0;background:url(assets/cat-run.png) 0 0/1000% 100% no-repeat}
+#cat[data-pose="leap"] .run,#cat[data-pose="reach"] .reach,#cat[data-pose="stalk"] .stalk,#cat[data-pose="swipe"] .swipe,#cat[data-pose="dive"] .dive{opacity:1}
+
+/* phones and touch screens: laser only, no chasing cat */
+@media (max-width:860px),(hover:none),(pointer:coarse){
+  #cat{display:none}
+}
+@media (max-width:860px){
+  .top .wrap{gap:10px 14px}
+  .lang{margin-left:auto;order:2}
+  .tabs{order:3;width:100%;margin-left:0;justify-content:space-between;gap:2px}
+  .tabs a{padding:9px 12px;flex:1;text-align:center}
+  .intro h1{font-size:clamp(30px,10.5vw,64px)}
+  .why h2{font-size:clamp(28px,10vw,84px)}
+  .mode h3{font-size:clamp(24px,7.4vw,34px)}
+  .rec-cat{width:64px}
+  .mode{grid-template-columns:minmax(0,56px) minmax(0,1fr)}
+  .mode div{grid-column:2}
+  .intro .wrap,.why .wrap{grid-template-columns:1fr}
+  .person{grid-template-columns:minmax(0,120px) minmax(0,1fr)}
+  .ig-link{display:none}
+  #cat{width:76px;height:76px;margin:-38px 0 0 -38px}
+}
+@media (max-width:680px){
+  .contact .grid{margin-top:128px}
+  .contact .card:nth-child(2){margin-top:108px}
+  .boxcat{right:10px}
+}
+@media (max-width:480px){
+  .tabs a{padding:9px 6px}
+  .person{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #trail{display:none}
+  #ring.go{animation:none}
+  .worker,.worker .paw,.worker .lid,.worker .code,.floaty,.flyby,.flyby .bob,.flyby .head,  .flyby{left:auto;right:var(--gutter)}
+  .rec-cat{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#ana-sayfa" aria-label="Lasercats Studio ana sayfa"><img src="assets/logo-light.png" alt="Lasercats"></a>
+    <nav class="tabs" aria-label="Sekmeler">
+      <a href="#ana-sayfa" data-tab="ana-sayfa" data-en="Home">Ana Sayfa</a>
+      <a href="#biz-kimiz" data-tab="biz-kimiz" data-en="About">Biz Kimiz</a>
+      <a href="#iletisim" data-tab="iletisim" data-en="Contact">İletişim</a>
+    </nav>
+    <button class="lang" type="button" id="lang-toggle" aria-label="Switch to English">ENG</button>
+    <a class="ig-link" href="https://www.instagram.com/lasercats.studio/" target="_blank" rel="noopener">@lasercats.studio ↗</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= ANA SAYFA ================= -->
+<div class="view" id="view-ana-sayfa" data-view="ana-sayfa">
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="display" data-par="top:.20" data-en="&lt;span&gt;Independent&lt;/span&gt;&lt;span&gt;creative&lt;/span&gt;&lt;span&gt;production&lt;/span&gt;&lt;span&gt;studio&lt;/span&gt;"><span>Bağımsız</span><span>yaratıcı</span><span>prodüksiyon</span><span>stüdyosu</span></h1>
+      <div class="lede" data-par="top:.26">
+        <p class="cities" data-en="Istanbul + Vienna + Lisbon">İstanbul + Viyana + Lisbon</p>
+        <p class="three" data-en="&lt;b&gt;We find ideas.&lt;/b&gt; &lt;b&gt;We pitch them.&lt;/b&gt; &lt;b&gt;We make them.&lt;/b&gt;"><b>Buluyoruz.</b> <b>Sunuyoruz.</b> <b>Yapıyoruz.</b></p>
+      </div>
+    </div>
+    <div class="hero-cat"><img data-par="top:.32:.26" src="assets/hero-cat.jpg" alt="Yeşil kulaklı siyah bir kedinin silueti"></div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="display" data-en="Work">İşler</h2>
+        <img class="sticker floaty" data-par="mid:-.16" src="assets/cat-clap.png" alt="">
+      </div>
+      <a class="feature" href="https://www.instagram.com/reel/DgIx-YHNRq8/" target="_blank" rel="noopener">
+        <img src="assets/gs-villa-lion.jpg" width="1600" height="1077" loading="lazy" alt="Galatasaray – Aston Villa teaser: iki videoda 1,6 milyon beğeni, 11,6 bin yorum">
+        <span class="play"><i></i><span data-en="Watch on Instagram">Instagram'da izle</span></span>
+      </a>
+      <div class="films">
+        <article class="film">
+          <video controls playsinline preload="none" poster="assets/turk-telekom-cop31.jpg" src="assets/turk-telekom-cop31.mp4"></video>
+          <div class="meta"><h3><span class="num">01</span>TÜRK TELEKOM — COP31</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
+        </article>
+        <article class="film">
+          <video controls playsinline preload="none" poster="assets/a101-gucumuz-101.jpg" src="assets/a101-gucumuz-101.mp4"></video>
+          <div class="meta"><h3><span class="num">02</span>A101 — GÜCÜMÜZ 101</h3><span class="tag" lang="en">Hybrid Production</span></div>
+        </article>
+        <article class="film">
+          <video controls playsinline preload="none" poster="assets/mediamarkt-app.jpg" src="assets/mediamarkt-app.mp4"></video>
+          <div class="meta"><h3><span class="num">03</span>MEDIAMARKT APP</h3><span class="tag" lang="en">Hybrid Production</span></div>
+        </article>
+        <article class="film">
+          <video controls playsinline preload="none" poster="assets/iste-degil-okulda.jpg" src="assets/iste-degil-okulda.mp4"></video>
+          <div class="meta"><h3><span class="num">04</span>İŞTE DEĞİL OKULDA</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
+        </article>
+        <article class="film">
+          <video controls playsinline preload="none" poster="assets/unibaby-cografya.jpg" src="assets/unibaby-cografya.mp4"></video>
+          <div class="meta"><h3><span class="num">05</span>UNI BABY — COĞRAFYA</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
+        </article>
+        <article class="film">
+          <video controls playsinline preload="none" poster="assets/ulker-metro.jpg" src="assets/ulker-metro.mp4"></video>
+          <div class="meta"><h3><span class="num">06</span>ÜLKER — METRO</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
+        </article>
+        <article class="film">
+          <video controls playsinline preload="none" poster="assets/allianz-bes.jpg" src="assets/allianz-bes.mp4"></video>
+          <div class="meta"><h3><span class="num">07</span>ALLIANZ BES</h3><span class="tag ai" lang="en">%100 AI · Desktop Production</span></div>
+        </article>
+        <article class="film">
+          <video controls playsinline preload="none" poster="assets/fiat-23-nisan.jpg" src="assets/fiat-23-nisan.mp4"></video>
+          <div class="meta"><h3><span class="num">08</span>FIAT — 23 NİSAN</h3><span class="tag ai" lang="en">%100 AI Production</span></div>
+        </article>
+        <article class="film">
+          <video controls playsinline preload="none" poster="assets/yapi-kredi-world-35.jpg" src="assets/yapi-kredi-world-35.mp4"></video>
+          <div class="meta"><h3><span class="num">09</span>YAPI KREDİ WORLD — 35 YAŞINDA</h3><span class="tag" lang="en">Hybrid Production</span></div>
+        </article>
+        <article class="film">
+          <video controls playsinline preload="none" poster="assets/zeynel-ey-ask-eri.jpg" src="assets/zeynel-ey-ask-eri.mp4"></video>
+          <div class="meta"><h3><span class="num">10</span>ZEYN'EL — EY AŞK ERİ</h3><span class="tag" lang="en">Music Video</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2 class="display" data-par="mid:.08" data-en="Want to meet?&lt;br&gt;We&#x27;re right&lt;br&gt;here.">Tanışmak<br>isterseniz<br>buradayız.</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <a class="btn solid" href="#iletisim" data-en="Get in touch →">İletişime geçin →</a>
+        <a class="btn" href="#biz-kimiz" data-en="Who we are">Biz kimiz?</a>
+        <img class="sticker floaty d3" data-par="mid:-.14" src="assets/cat-point.png" alt="">
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= BİZ KİMİZ ================= -->
+<div class="view" id="view-biz-kimiz" data-view="biz-kimiz">
+  <section class="intro">
+    <div class="wrap">
+      <div>
+        <p class="mono mute" style="margin-bottom:18px" data-en="What is Lasercats?">Lasercats nedir?</p>
+        <h1 class="display" data-en="Hi,&lt;br&gt;we&#x27;re Lasercats.">Selamlar,<br>biz Lasercats.</h1>
+        <div class="text">
+          <p data-en="We&#x27;re an independent creative production studio, founded in 2026 by Tolga Suna and Ersel Hira. Half agency, half production company: &lt;strong&gt;we come up with the idea, pitch it and make the film ourselves.&lt;/strong&gt;">2026'da Tolga Suna ve Ersel Hira'nın kurduğu bağımsız bir yaratıcı prodüksiyon stüdyosuyuz. Bir yanımız ajans, bir yanımız prodüksiyon şirketi: <strong>fikri buluyor, sunuyor ve filmi kendimiz yapıyoruz.</strong></p>
+          <p data-en="We&#x27;re two creative directors, a writer and a designer, with more than 30 years in advertising between us. The people who have the idea are the people who make the film, so the story never changes hands on its way to the screen.">Biri yazarlıktan, diğeri tasarımdan gelen iki kreatif direktörüz; ikimizin toplamı 30 yılı aşan bir reklam geçmişi. Fikri bulan ekiple filmi yapan ekip aynı olduğu için hikâye masadan ekrana kadar aynı ellerde kalıyor.</p>
+          <p data-en="We make each film whichever way it needs to be made: entirely in AI, on set with a cast, or as a hybrid shoot that mixes the two.">Üretimi işin gerektirdiği araçla kuruyoruz: tamamen yapay zekâyla, setle ve oyuncuyla ya da ikisini birleştiren hibrit çekimlerle.</p>
+        </div>
+      </div>
+      <div class="side">
+        <div class="worker" data-par="mid:-.12" role="img" aria-label="Havada süzülürken dizüstü bilgisayarda çalışan siyah kedi">
+          <img src="assets/cat-laptop.png" alt="">
+          <img class="paw p1" src="assets/cat-laptop.png" alt="">
+          <img class="paw p2" src="assets/cat-laptop.png" alt="">
+          <i class="lid l1"></i><i class="lid l2"></i>
+          <span class="code c1">&lt;/&gt;</span><span class="code c2">{ }</span><span class="code c3">;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="flyby" aria-hidden="true"><div class="layered bob">
+      <img src="assets/cat-camera-body.png" alt=""><img class="head" src="assets/cat-camera-head.png" alt=""><img src="assets/cat-camera-cam.png" alt="">
+    </div></div>
+    <div class="wrap">
+      <h2 class="display" data-par="mid:.07" data-en="&lt;small&gt;WHY LASERCATS? BECAUSE THE ONLY THING THAT MAKES A DIFFERENCE TODAY IS&lt;/small&gt;The actual&lt;br&gt;intelligence&lt;br&gt;behind the&lt;br&gt;artificial one."><small>NEDEN LASERCATS? BUGÜN FARK YARATAN TEK ŞEY;</small>Yapay zekânın arkasındaki yapan zekâ.</h2>
+      <div class="why-side">
+      <p data-en="Making films with AI is a hands-on, organic process. Everything changes when the director and the creative work the AI themselves instead of handing it to an operator. That&#x27;s why we do our own AI production.">Yapay zekâyla üretim organik bir süreç. Bir operatörün değil; yönetmenin, kreatifin kendi yapay zekâsını yapması birçok şeyi değiştiriyor. O yüzden yapay zekâyla üretimi de biz yapıyoruz.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="display" data-en="We work the way you want.">Nasıl isterseniz<br>öyle çalışıyoruz.</h2>
+      </div>
+      <div class="modes-wrap">
+      <ol class="modes">
+        <li class="mode"><span class="n">01</span><h3 data-en="Directly with brands">Doğrudan markayla</h3><div><p data-en="We come up with the idea, pitch it, get it signed off and produce it ourselves in AI. Agency and production company in one team.">Fikri buluyor, sunuyor, onaylatıyor ve yapay zekâyla kendimiz üretiyoruz. Ajans ve prodüksiyonu tek ekipte topluyoruz.</p><p class="mono who" data-en="Idea and production, both ours">Fikir + prodüksiyon bizde</p></div></li>
+        <li class="mode"><span class="n">02</span><h3 data-en="Alongside agencies">Ajanslarla yan yana</h3><div><p data-en="Bring us an idea and we direct it. We rethink it the way a creative director would, then put it on screen with AI tools.">Gelen her fikrin yönetmeni oluyoruz. Kreatif direktör gibi yeniden tasarlıyor, bilgimizi yapay zekâ araçlarıyla filme aktarıyoruz.</p><p class="mono who" data-en="Your idea, our film">Fikir ajansta, film bizde</p></div></li>
+        <li class="mode"><span class="n">03</span><h3 data-en="Hybrid shoots">Hibrit çekimler</h3><div><p data-en="Tolga directs too, so we set up whatever the idea calls for: a set, a cast, AI. And we see the production through to the end.">Tolga yönetmenlik de yaptığı için fikir neyi gerektiriyorsa onu kuruyoruz: set, oyuncu, yapay zekâ. Prodüksiyonu biz bitiriyoruz.</p><p class="mono who" data-en="Set + cast + AI">Set + oyuncu + yapay zekâ</p></div></li>
+      </ol>
+      <div class="rec-cat" id="rec-cat" aria-hidden="true"><div class="floaty d2">
+        <img src="assets/cat-boom.png" alt="">
+      </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="display" data-en="Founders">Kurucular</h2><img class="sticker floaty d3" data-par="mid:-.16" src="assets/cat-think.png" alt=""></div>
+      <div class="people">
+        <article class="person">
+          <img class="pic" data-par="mid:-.07" src="assets/tolga.jpg" alt="Tolga Suna">
+          <div>
+            <p class="mono mute" data-en="Co-founder · Creative director and film director · Vienna / Istanbul">Kurucu ortak · Kreatif direktör, yönetmen · Viyana / İstanbul</p>
+            <h3>Tolga Suna</h3>
+            <div class="bio">
+              <p data-en="A creative director and film director who started out as a copywriter. He began in 2009 at Güzel Sanatlar Saatchi &amp; Saatchi, while still studying sociology at Mimar Sinan, and stayed for ten years. He went on to be creative group head at McCann Istanbul and creative director at Rafineri. In 17 years he has written hundreds of commercials and campaigns.">Yazar kökenli kreatif direktör ve yönetmen. Reklam yazarlığına 2009'da, Mimar Sinan'da sosyoloji okurken Güzel Sanatlar Saatchi &amp; Saatchi'de başladı ve orada on yıl çalıştı. Ardından McCann Istanbul'da kreatif grup başkanlığı, Rafineri'de kreatif direktörlük yaptı. 17 yılda yüzlerce reklam filmi ve kampanya yazdı.</p>
+              <p data-en="At Lasercats he looks after the ideas and the scripts, and directs the studio&#x27;s hybrid shoots himself.">Lasercats'te fikirden ve senaryodan sorumlu. Stüdyonun hibrit çekimlerini de kendisi yönetiyor.</p>
+            </div>
+          </div>
+        </article>
+        <article class="person">
+          <img class="pic" data-par="mid:-.07" src="assets/ersel.jpg" alt="Ersel Hira">
+          <div>
+            <p class="mono mute" data-en="Co-founder · Creative and art director · Lisbon / Istanbul">Kurucu ortak · Kreatif direktör, art direktör · Lisbon / İstanbul</p>
+            <h3>Ersel Hira</h3>
+            <div class="bio">
+              <p data-en="A creative director with a design background. He started out in 2011 as a graphic designer, while still a student at Ankara University. After Concept Istanbul and TBWA Istanbul he became creative director at Rafineri. Over 15 years he has shaped the look of hundreds of campaigns across TV, print, photography and motion graphics, working with some of Turkey&#x27;s best-known names.">Tasarım kökenli kreatif direktör. Mesleğe 2011'de, Ankara Üniversitesi'nde öğrenciyken grafik tasarımla başladı. Concept Istanbul ve TBWA Istanbul'un ardından Rafineri'de kreatif direktörlük yaptı. 15 yılda TV reklamından basılı işe, fotoğraftan hareketli grafiğe yüzlerce kampanyanın görsel dilini kurdu; Türkiye'nin tanınmış isimleriyle çalıştı.</p>
+              <p data-en="At Lasercats he decides how every film looks: casting, framing, colour and movement.">Lasercats'te her filmin nasıl görüneceğine o karar veriyor: oyuncu seçimi, kadraj, renk ve hareket.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= İLETİŞİM ================= -->
+<div class="view" id="view-iletisim" data-view="iletisim">
+  <section class="contact">
+    <div class="wrap">
+      <div class="row">
+        <h1 class="display" data-par="top:.08" data-en="Want to meet?&lt;br&gt;We&#x27;re right&lt;br&gt;here.">Tanışmak<br>isterseniz<br>buradayız.</h1>
+        
+      </div>
+      <div class="grid">
+        <div class="card">
+          <img class="boxcat bc-a" src="assets/cat-knead.webp" alt="" aria-hidden="true">
+          <span class="mono who">Tolga Suna</span>
+          <a class="addr" href="mailto:tolga@lasercats.studio">tolga@lasercats.studio</a>
+          <button class="copy" type="button" id="copy-tolga" data-copy="tolga@lasercats.studio" data-en="Copy address">Adresi kopyala</button>
+        </div>
+        <div class="card">
+          <img class="boxcat bc-b" src="assets/cat-lick.webp" alt="" aria-hidden="true">
+          <span class="mono who">Ersel Hira</span>
+          <a class="addr" href="mailto:ersel@lasercats.studio">ersel@lasercats.studio</a>
+          <button class="copy" type="button" id="copy-ersel" data-copy="ersel@lasercats.studio" data-en="Copy address">Adresi kopyala</button>
+        </div>
+        <div class="card">
+          <span class="mono who" data-en="General">Genel</span>
+          <a class="addr" href="mailto:info@lasercats.studio">info@lasercats.studio</a>
+          <button class="copy" type="button" id="copy-info" data-copy="info@lasercats.studio" data-en="Copy address">Adresi kopyala</button>
+        </div>
+        <div class="card">
+          <span class="mono who" data-en="Follow our work">İşlerimiz</span>
+          <a class="addr" href="https://www.instagram.com/lasercats.studio/" target="_blank" rel="noopener">Instagram · @lasercats.studio ↗</a>
+          <a class="addr" href="https://www.linkedin.com/company/lasercats-studio" target="_blank" rel="noopener">LinkedIn · lasercats-studio ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span data-en="LASERCATS STUDIO · Istanbul + Vienna + Lisbon">LASERCATS STUDIO · İstanbul + Viyana + Lisbon</span>
+    <span lang="en">Creative &amp; AI powered production studio</span>
+  </div>
+</footer>
+
+<canvas id="trail" aria-hidden="true"></canvas>
+<div id="ring" aria-hidden="true"></div>
+<div id="dot" aria-hidden="true"></div>
+<div id="cat" data-pose="stalk" aria-hidden="true"><div class="flip">
+  <div class="run"><i></i><i></i></div>
+  <img class="reach" src="assets/cat-reach.png" alt="">
+  <img class="stalk" src="assets/cat-stalk.png" alt="">
+  <img class="swipe" src="assets/cat-swipe.png" alt="">
+  <img class="dive" src="assets/cat-dive.png" alt="">
+</div></div>
+
+<script>
+(function(){
+  /* ---------- tabs (hash routed) ---------- */
+  var views = ['ana-sayfa','biz-kimiz','iletisim'];
+  function show(){
+    var h = location.hash.replace('#','');
+    if (views.indexOf(h) < 0) h = 'ana-sayfa';
+    document.querySelectorAll('[data-view]').forEach(function(v){ v.classList.toggle('is-on', v.dataset.view === h); });
+    document.querySelectorAll('[data-tab]').forEach(function(a){
+      if (a.dataset.tab === h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('video').forEach(function(v){ v.pause(); });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+
+  /* language: every translatable element carries its English text in data-en */
+  var lang = 'tr', langBtn = document.getElementById('lang-toggle');
+  var i18n = document.querySelectorAll('[data-en]');
+  i18n.forEach(function(n){ n._tr = n.innerHTML; });
+  function setLang(l){
+    lang = l === 'en' ? 'en' : 'tr';
+    i18n.forEach(function(n){ n.innerHTML = lang === 'en' ? n.dataset.en : n._tr; });
+    document.documentElement.lang = lang;
+    langBtn.textContent = lang === 'en' ? 'TR' : 'ENG';
+    langBtn.setAttribute('aria-label', lang === 'en' ? 'Türkçeye geç' : 'Switch to English');
+    try { localStorage.setItem('lc-lang', lang); } catch (e) {}
+  }
+  langBtn.addEventListener('click', function(){ setLang(lang === 'en' ? 'tr' : 'en'); });
+  try { if (localStorage.getItem('lc-lang') === 'en') setLang('en'); } catch (e) {}
+
+  /* one film at a time */
+  document.querySelectorAll('video').forEach(function(v){
+    v.addEventListener('play', function(){
+      document.querySelectorAll('video').forEach(function(o){ if (o !== v) o.pause(); });
+    });
+  });
+
+  /* copy e-mail */
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.dataset.copy, label = b.textContent;
+      function done(ok){ b.textContent = lang === 'en' ? (ok ? 'Copied' : 'Could not copy, select the address instead') : (ok ? 'Kopyalandı' : 'Kopyalanamadı, adresi seçip kopyalayın'); setTimeout(function(){ b.textContent = label; }, 1800); }
+      try { navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(false); }); }
+      catch(e){ done(false); }
+    });
+  });
+
+  /* ---------- parallax: layers drift at their own speed while the page scrolls ---------- */
+  (function(){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* texts and objects arrive at their own pace: the further from the middle of the screen, the more they lag */
+    /* stacked lines that belong together move as one block, so a name never slides into the line above it */
+    [['.sec-head h2', .07], ['.films .film', .05],
+     ['.why-side', .10], ['.mode .n', .06], ['.person > div', .06],
+     ['.contact .card:nth-child(odd)', .04], ['.contact .card:nth-child(even)', .07], ['.cta .btn', .06]
+    ].forEach(function(r){ document.querySelectorAll(r[0]).forEach(function(e){ if (!e.dataset.par) e.dataset.par = 'mid:' + r[1]; }); });
+    document.querySelectorAll('.intro h1, .intro .text').forEach(function(e){ if (!e.dataset.par) e.dataset.par = 'top:.10'; });
+    var els = [].slice.call(document.querySelectorAll('[data-par]')).map(function(e){
+      var p = e.dataset.par.split(':'); return {e: e, mode: p[0], k: parseFloat(p[1]), cap: p[2] ? parseFloat(p[2]) : 0, y: 0};
+    });
+    var queued = false;
+    function apply(){
+      queued = false;
+      var sy = window.scrollY, vh = window.innerHeight, soft = window.innerWidth <= 860 ? .6 : 1;
+      els.forEach(function(o){
+        var y;
+        if (o.mode === 'top') { y = sy * o.k * soft; if (o.cap) y = Math.min(y, o.e.parentNode.offsetHeight * o.cap); }   /* hero layers: lag behind the scroll */
+        else {
+          var r = o.e.getBoundingClientRect(); if (!r.height) return;
+          if (r.bottom - o.y < -200 || r.top - o.y > vh + 200) return;  /* far off screen */
+          y = ((r.top - o.y) + r.height / 2 - vh / 2) * o.k * soft;     /* drift around the middle of the screen */
+        }
+        o.y = y; o.e.style.translate = '0 ' + y.toFixed(1) + 'px';
+      });
+    }
+    function ask(){ if (!queued) { queued = true; requestAnimationFrame(apply); } }
+    window.addEventListener('scroll', ask, {passive: true});
+    window.addEventListener('resize', ask);
+    window.addEventListener('hashchange', function(){ setTimeout(ask, 40); });
+    ask();
+  })();
+
+  /* ---------- laser pointer + chasing cat ---------- */
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touchOnly = !matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var dot = document.getElementById('dot'), ring = document.getElementById('ring');
+  var catEl = document.getElementById('cat'), flip = catEl.querySelector('.flip'), runEl = catEl.querySelector('.run'), runA = runEl.children[0], runB = runEl.children[1], runF = 0;
+  var cv = document.getElementById('trail'), ctx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = 1;
+  function size(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  size(); window.addEventListener('resize', size);
+
+  var laser = {x: 0, y: 0, on: false, moved: 0};
+  /* paw position inside each sprite (fraction of its box, from centre) and the way the sprite faces */
+  var POSE = {
+    leap:  {ax:  .405, ay: -.046, dir:  1},
+    reach: {ax:  .045, ay: -.425, dir:  0},
+    stalk: {ax: -.427, ay:  .230, dir: -1},
+    swipe: {ax:  .422, ay: -.183, dir:  1},
+    dive:  {ax: -.311, ay:  .357, dir: -1}
+  };
+  var cat = {x: W - 90, y: H - 80, vx: 0, vy: 0, face: -1, faceS: -1, rot: 0, pose: 'stalk', poseT: 0, phase: 0, hop: null, nextHop: 0};
+  var pts = [];
+
+  function point(e){
+    laser.x = e.clientX; laser.y = e.clientY; laser.on = true; laser.moved = performance.now();
+    dot.classList.add('on');
+    dot.style.transform = 'translate3d(' + laser.x + 'px,' + laser.y + 'px,0)';
+    if (!reduce) { pts.push({x: laser.x, y: laser.y, t: laser.moved}); if (pts.length > 80) pts.shift(); }
+    if (e.pointerType === 'mouse') {
+      document.documentElement.classList.add('laser-on');
+      var hot = e.target.closest && e.target.closest('a,button,video');
+      dot.classList.toggle('big', !!hot);
+    }
+  }
+  window.addEventListener('pointermove', point, {passive: true});
+  window.addEventListener('pointerdown', function(e){
+    point(e);
+    ring.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
+    ring.classList.remove('go'); void ring.offsetWidth; ring.classList.add('go');
+  }, {passive: true});
+  function off(){ laser.on = false; dot.classList.remove('on'); }
+  document.documentElement.addEventListener('mouseleave', off);
+  window.addEventListener('blur', off);
+  window.addEventListener('pointerup', function(e){ if (e.pointerType !== 'mouse') setTimeout(function(){ if (performance.now() - laser.moved > 1100) off(); }, 1200); });
+  window.addEventListener('pointercancel', function(e){ if (e.pointerType !== 'mouse') off(); });
+
+  function setPose(p, now, force){
+    if (cat.pose !== p && (force || now - cat.poseT > 120)) { cat.pose = p; cat.poseT = now; catEl.dataset.pose = p; }
+  }
+  function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+
+  /* boom-mic cat: moves down the 01-02-03 rows, holding the mic to each title */
+  var recCat = document.getElementById('rec-cat'), recWrap = recCat.parentNode;
+  var recList = recWrap.querySelector('.modes'), recRows = [].slice.call(recWrap.querySelectorAll('.mode')), ri = 0;
+  function placeRec(){
+    var row = recRows[ri], d = row.querySelector('div'), small = window.innerWidth <= 860, h = small ? row.querySelector('.who') : row.querySelector('h3');
+    var wr = recWrap.getBoundingClientRect(); if (!wr.width) return;
+    var rg = document.createRange(); rg.selectNodeContents(h); var t = rg.getBoundingClientRect();
+    var w = recCat.offsetWidth, ch = recCat.offsetHeight, dl = d.getBoundingClientRect().left, hr = h.getBoundingClientRect().right;
+    var maxL = (!small && dl > hr - 5 ? dl + 14 : wr.right) - w;
+    var x = Math.min(t.right + 12 - .084 * w, maxL), y = t.top + t.height / 2 - .086 * ch;
+    recCat.style.transform = 'translate(' + (x - wr.left).toFixed(1) + 'px,' + (y - wr.top).toFixed(1) + 'px)';
+    recList.classList.add('rec');
+    recRows.forEach(function(r, k){ r.classList.toggle('on', k === ri); });
+  }
+  placeRec();
+  if (!reduce) setInterval(function(){ ri = (ri + 1) % recRows.length; placeRec(); }, 3400);
+  window.addEventListener('resize', placeRec);
+  window.addEventListener('hashchange', function(){ setTimeout(placeRec, 30); });
+  langBtn.addEventListener('click', function(){ setTimeout(placeRec, 30); });
+
+  var last = performance.now();
+  function frame(now){
+    var dt = Math.min((now - last) / 1000, 0.05); last = now;
+
+    /* trail */
+    ctx.clearRect(0, 0, W, H);
+    if (!reduce && pts.length > 1) {
+      var LIFE = 320;
+      while (pts.length && now - pts[0].t > LIFE) pts.shift();
+      ctx.lineCap = 'round';
+      for (var i = 1; i < pts.length; i++) {
+        var a = 1 - (now - pts[i].t) / LIFE; if (a <= 0) continue;
+        ctx.strokeStyle = 'rgba(255,42,31,' + (a * 0.75).toFixed(3) + ')';
+        ctx.lineWidth = 1 + a * 5;
+        ctx.beginPath(); ctx.moveTo(pts[i-1].x, pts[i-1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
+      }
+    }
+
+    /* cat: a damped spring pulls the paw onto the dot; pose follows the direction of travel */
+    var SIZE = catEl.offsetWidth;
+    var anchor = POSE.stalk;                                   /* always aim the resting paw at the dot, so pose changes never move the goal */
+    if (laser.on && !cat.hop && Math.abs(laser.x - cat.x) > SIZE * .56) cat.face = laser.x > cat.x ? 1 : -1;
+    var asgn = anchor.dir === 0 ? 1 : cat.face * anchor.dir;
+    var tx = cat.x, ty = cat.y;
+    if (laser.on) { tx = laser.x - anchor.ax * SIZE * asgn; ty = laser.y - anchor.ay * SIZE; }
+    var dx = tx - cat.x, dy = ty - cat.y, d = Math.hypot(dx, dy);
+    /* run at a real running pace toward the dot and only ease off in the last few steps */
+    var want = d > 60 ? clamp(d * 6.5, 300, 980) : d * 5, k = Math.min(1, dt * 9);
+    cat.vx += ((d ? dx / d * want : 0) - cat.vx) * k;
+    cat.vy += ((d ? dy / d * want : 0) - cat.vy) * k;
+    var sp = Math.hypot(cat.vx, cat.vy), MAX = 1500;
+    if (sp > MAX) { cat.vx *= MAX / sp; cat.vy *= MAX / sp; sp = MAX; }
+    cat.x = clamp(cat.x + cat.vx * dt, 30, W - 30);
+    cat.y = clamp(cat.y + cat.vy * dt, 30, H - 30);
+
+    var idle = now - laser.moved, lift = 0, wiggle = 0, stretch = 0, tilt = 0;
+    var settled = laser.on && d < 22 && sp < 120 && idle > 220;
+
+    if (cat.hop && (!laser.on || idle < 120)) cat.hop = null;      /* dot ran away mid-jump */
+
+    if (cat.hop) {
+      var u = (now - cat.hop) / 560;
+      if (u >= 1) { cat.hop = null; cat.nextHop = now + 700 + Math.random() * 1100; setPose('stalk', now, true); }
+      else {
+        lift = -Math.sin(Math.PI * u) * 58;
+        stretch = Math.sin(Math.PI * u) * .06;
+        setPose(u < .5 ? 'reach' : 'swipe', now, true);
+        tilt = u < .5 ? 0 : 14;
+      }
+    } else if (settled) {
+      setPose('stalk', now);
+      if (!cat.nextHop) cat.nextHop = now + 650;
+      if (!reduce) {
+        var left = cat.nextHop - now;
+        if (left < 380) wiggle = Math.sin(now / 38) * 4;           /* wind-up before the pounce */
+        if (left <= 0) cat.hop = now;
+      }
+    } else if (laser.on) {
+      cat.nextHop = 0;
+      var slope = Math.atan2(cat.vy, Math.abs(cat.vx) + 1e-3) * 57.3;   /* -90 up … +90 down */
+      setPose('leap', now, true);                                    /* always the run cycle while chasing */
+      tilt = sp > 40 ? clamp(slope, -58, 58) : 0;
+      /* 10 generated frames, cross-faded so the gallop reads smoothly; stride rate follows the speed */
+      runF = (runF + dt * clamp(sp / 16, 8, 30)) % 10;
+      var f0 = Math.floor(runF), fr = runF - f0;
+      runA.style.backgroundPositionX = (f0 / 9 * 100).toFixed(2) + '%';
+      runB.style.backgroundPositionX = ((f0 + 1) % 10 / 9 * 100).toFixed(2) + '%';
+      runB.style.opacity = reduce ? 0 : fr.toFixed(2);
+    } else {
+      cat.nextHop = 0;
+      if (sp < 60) setPose('stalk', now);
+    }
+    catEl.style.opacity = (!laser.on && touchOnly) ? 0 : 1;
+
+    var P = POSE[cat.pose];
+    var rotT = (P.dir === -1 ? -tilt : tilt) + wiggle;
+    cat.rot += (rotT - cat.rot) * Math.min(1, dt * 12);
+    cat.faceS += (cat.face - cat.faceS) * Math.min(1, dt * 16);
+    var sx = P.dir === 0 ? 1 : cat.faceS * P.dir;
+    if (Math.abs(sx) < .12) sx = sx < 0 ? -.12 : .12;
+    catEl.style.transform = 'translate3d(' + cat.x.toFixed(1) + 'px,' + (cat.y + lift).toFixed(1) + 'px,0)';
+    flip.style.transform = 'scale(' + (sx * (1 - stretch)).toFixed(3) + ',' + (1 + stretch).toFixed(3) + ') rotate(' + cat.rot.toFixed(1) + 'deg)';
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* site yeni surum var mi diye arada bir depoya bakar */
+if (/(^|\.)lasercats\.studio$/.test(location.hostname)) addEventListener('load', function () { setTimeout(function () { fetch('/guncelle.php', {cache: 'no-store'}).catch(function () {}) }, 2500) });
+</script>
+</body>
+</html>
