@@ -303,7 +303,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <main>
 <!-- ================= ANA SAYFA ================= -->
 <div class="view" id="view-ana-sayfa" data-view="ana-sayfa">
-  <section class="hero">
+  <section class="hero" data-olc="Giriş (kedi)">
     <div class="wrap">
       <h1 class="display" data-par="top:.20" data-en="&lt;span&gt;Independent&lt;/span&gt;&lt;span&gt;creative&lt;/span&gt;&lt;span&gt;production&lt;/span&gt;&lt;span&gt;studio&lt;/span&gt;"><span>Bağımsız</span><span>yaratıcı</span><span>prodüksiyon</span><span>stüdyosu</span></h1>
       <div class="lede" data-par="top:.26">
@@ -315,7 +315,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="poke-rail"><button class="poke" id="poke" type="button" lang="en" aria-label="Poke the cat: play the Lasercats game">Poke the cat</button></div>
   </section>
 
-  <section>
+  <section data-olc="İşler">
     <div class="wrap">
       <div class="sec-head">
         <h2 class="display" data-en="Work">İşler</h2>
@@ -374,7 +374,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </div>
   </section>
 
-  <section class="cta">
+  <section class="cta" data-olc="Tanışalım">
     <div class="wrap">
       <h2 class="display" data-par="mid:.08" data-en="Want to meet?&lt;br&gt;We&#x27;re right&lt;br&gt;here.">Tanışmak<br>isterseniz<br>buradayız.</h2>
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
@@ -388,7 +388,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <!-- ================= BİZ KİMİZ ================= -->
 <div class="view" id="view-biz-kimiz" data-view="biz-kimiz">
-  <section class="intro">
+  <section class="intro" data-olc="Biz kimiz: selam">
     <div class="wrap">
       <div>
         <p class="mono mute" style="margin-bottom:18px" data-en="What is Lasercats?">Lasercats nedir?</p>
@@ -411,7 +411,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </div>
   </section>
 
-  <section class="why">
+  <section class="why" data-olc="Biz kimiz: neden">
     <div class="flyby" aria-hidden="true"><div class="layered bob">
       <img src="assets/cat-camera-body.png" alt=""><img class="head" src="assets/cat-camera-head.png" alt=""><img src="assets/cat-camera-cam.png" alt="">
     </div></div>
@@ -422,7 +422,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </div>
   </section>
 
-  <section>
+  <section data-olc="Biz kimiz: çalışma şekli">
     <div class="wrap">
       <div class="sec-head">
         <h2 class="display" data-en="We work the way you want.">Nasıl isterseniz<br>öyle çalışıyoruz.</h2>
@@ -440,7 +440,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section style="padding-top:0" data-olc="Biz kimiz: kurucular">
     <div class="wrap">
       <div class="sec-head"><h2 class="display" data-en="Founders">Kurucular</h2><img class="sticker floaty d3" data-par="mid:-.16" src="assets/cat-think.png" alt=""></div>
       <div class="people">
@@ -473,7 +473,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <!-- ================= İLETİŞİM ================= -->
 <div class="view" id="view-iletisim" data-view="iletisim">
-  <section class="contact">
+  <section class="contact" data-olc="İletişim">
     <div class="wrap">
       <div class="row">
         <h1 class="display" data-par="top:.08" data-en="Want to meet?&lt;br&gt;We&#x27;re right&lt;br&gt;here.">Tanışmak<br>isterseniz<br>buradayız.</h1>
@@ -777,7 +777,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 (function(){
   var root = document.documentElement, hero = document.querySelector('.hero'), pic = hero.querySelector('.hero-cat'), img = pic.querySelector('img'), btn = document.getElementById('poke'), h1 = hero.querySelector('h1'), frame = null, busy = false;
   function load(){
-    if (frame) return; frame = document.createElement('iframe'); frame.className = 'oyun'; frame.title = 'Lasercats: The Brief Burner'; frame.allow = 'autoplay'; frame.tabIndex = -1; frame.src = 'oyun/index.html?v=2026.12.26-1'; document.body.appendChild(frame);
+    if (frame) return; frame = document.createElement('iframe'); frame.className = 'oyun'; frame.title = 'Lasercats: The Brief Burner'; frame.allow = 'autoplay'; frame.tabIndex = -1; frame.src = 'oyun/index.html?v=2026.12.26-3'; document.body.appendChild(frame);
   }
   function game(){ try { return frame.contentWindow.LCEMBED } catch (e) { return null } }
   function box(){ var b = img.getBoundingClientRect(); return {x: b.left, y: b.top, w: b.width}; }
@@ -802,16 +802,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     })();
   }
   function start(){
-    if (busy) return; busy = true; load(); btn.classList.add('wait'); var g = game(); if (g) g.audio();
+    if (busy) return; busy = true; load(); window.LCOLC && LCOLC.oyun('acti'); btn.classList.add('wait'); var g = game(); if (g) g.audio();
     document.querySelectorAll('video').forEach(function(v){ v.pause(); });
     var t0 = performance.now();
     frameUp(function wait(){
-      g = game(); if (!g || !g.ready()) { if (performance.now() - t0 > 15000) { busy = false; btn.classList.remove('wait'); return; } return setTimeout(wait, 60); }
+      g = game(); if (!g || !g.ready(performance.now() - t0 > 6000)) { if (performance.now() - t0 > 15000) { busy = false; btn.classList.remove('wait'); return; } return setTimeout(wait, 60); }
       btn.classList.remove('wait'); letters(); aim(); root.classList.add('playing'); hero.classList.add('burning'); frame.classList.add('on'); frame.contentWindow.focus(); g.poke(); g.draw(); pic.classList.add('gone');
       setTimeout(function(){ if (busy) { hero.classList.remove('burning'); hero.classList.add('ash'); } }, 2600);
     });
   }
   window.LCSITE = {
+    log: function(k, v){ window.LCOLC && LCOLC.oyun(k, v); },
     paper: getComputedStyle(root).getPropertyValue('--paper').trim() || '#f2ebe2', anchor: box,
     back: function(){ whole(); letters(); hero.classList.remove('ash', 'burning'); hero.classList.add('arriving'); },
     end: function(){ pic.classList.remove('gone'); root.classList.remove('playing'); frame.classList.remove('on'); busy = false; btn.focus({preventScroll: true}); setTimeout(function(){ if (!busy) { hero.classList.remove('arriving'); whole(); } }, 900); }
@@ -823,6 +824,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   function ask(){ if (!asked) { asked = true; requestAnimationFrame(glide); } }
   addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); addEventListener('hashchange', function(){ setTimeout(ask, 60); }); addEventListener('load', ask); glide();
   [btn, pic].forEach(function(e){ ['pointerenter', 'touchstart', 'focus'].forEach(function(t){ e.addEventListener(t, load, {passive: true, once: true}); }); });
+})();
+</script>
+<script>
+/* ---------- counting visits without knowing visitors: no cookies, nothing kept on the device, respects "do not track" ---------- */
+(function(){
+  var n = navigator, off = false; try { if (/[?&]ben\b/.test(location.search)) localStorage.setItem('lc-ben', 1); off = !!localStorage.getItem('lc-ben'); } catch (e) {}
+  if (off || n.webdriver || n.doNotTrack === '1' || n.globalPrivacyControl || !n.sendBeacon) { window.LCOLC = {oyun: function(){}}; return; }
+  var q = new URLSearchParams(location.search), ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^(www|m|l|lm|out)\./, '') : ''; } catch (e) {} if (ref === location.hostname.replace(/^www\./, '')) ref = '';
+  var w = Math.min(screen.width, screen.height), fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var d = {i: (Math.random().toString(36) + '00000000').slice(2, 14).replace(/[^a-z0-9]/g, '0'), ref: ref, kay: q.get('k') || q.get('utm_source') || '', dil: (n.language || '').slice(0, 2), yer: '', cih: fine ? 'bilgisayar' : w < 600 ? 'telefon' : 'tablet', sure: 0, kaydir: 0, bol: {}, tik: {}, film: {}, oyun: {}};
+  try { d.yer = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var last = '', live = performance.now(), bump = function(o, k, v){ k = k.slice(0, 60); o[k] = (o[k] || 0) + (v || 1); };
+  function send(){ if (d.sure < 1 && !Object.keys(d.tik).length) return; var b = JSON.stringify(d); if (b !== last) { last = b; n.sendBeacon('/olcum.php', b); } }
+  ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchstart'].forEach(function(t){ addEventListener(t, function(){ live = performance.now(); }, {passive: true}); });
+  var secs = [].slice.call(document.querySelectorAll('[data-olc]')), tick = 0;
+  setInterval(function(){
+    if (document.hidden) return; var play = document.documentElement.classList.contains('playing'), film = [].slice.call(document.querySelectorAll('video')).some(function(v){ return !v.paused; });
+    if (!play && !film && performance.now() - live > 30000) return; d.sure++;
+    if (play) bump(d.oyun, 'sure'), bump(d.bol, 'Oyun'); else { var m = innerHeight / 2, best = null; secs.forEach(function(s){ var r = s.getBoundingClientRect(); if (r.height && r.top <= m && r.bottom > m) best = s; }); if (best) bump(d.bol, best.dataset.olc); var h = document.documentElement.scrollHeight - innerHeight; if (h > 0) d.kaydir = Math.max(d.kaydir, Math.round(scrollY / h * 100)); }
+    if (++tick % 45 === 0) send();
+  }, 1000);
+  addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a,button'); if (!a || a.id === 'poke') return; var h = a.getAttribute('href') || '', t = a.dataset.copy ? 'Kopyaladı: ' + a.dataset.copy : /^mailto:/.test(h) ? 'Mail: ' + h.slice(7) : a.id === 'lang-toggle' ? 'Dil düğmesi' : a.classList.contains('feature') ? 'Aslan işi (Instagram)' : /^#/.test(h) ? 'Sekme: ' + h.slice(1) : /^http/.test(h) ? 'Dış bağlantı: ' + h.replace(/^https?:\/\/(www\.)?/, '').slice(0, 40) : a.textContent.trim(); bump(d.tik, t); }, true);
+  document.querySelectorAll('.film').forEach(function(f){ var v = f.querySelector('video'), t = f.querySelector('h3').cloneNode(true); t.querySelector('.num').remove(); t = t.textContent.trim(); v.addEventListener('play', function(){ d.film[t] = d.film[t] || 0; }); v.addEventListener('timeupdate', function(){ if (v.duration) d.film[t] = Math.max(d.film[t] || 0, Math.min(100, Math.round(v.currentTime / v.duration * 100))); }); });
+  window.LCOLC = {oyun: function(k, v){ if (k === 'puan') d.oyun.puan = Math.max(d.oyun.puan || 0, v); else bump(d.oyun, k); }};
+  addEventListener('pagehide', send); document.addEventListener('visibilitychange', function(){ if (document.hidden) send(); });
 })();
 </script>
 <script>
