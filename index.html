@@ -633,7 +633,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     swipe: {ax:  .422, ay: -.183, dir:  1},
     dive:  {ax: -.311, ay:  .357, dir: -1}
   };
-  var cat = {x: W - 90, y: H - 80, vx: 0, vy: 0, face: -1, faceS: -1, rot: 0, pose: 'stalk', poseT: 0, phase: 0, hop: null, nextHop: 0};
+  var cat = {x: W - 90, y: H - 116, vx: 0, vy: 0, face: -1, faceS: -1, rot: 0, pose: 'stalk', poseT: 0, phase: 0, hop: null, nextHop: 0};
   var pts = [];
 
   function point(e){
@@ -819,7 +819,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   btn.addEventListener('click', start); pic.addEventListener('click', start);
   /* it waits at the side of the headline and slides onto the forehead when the cat comes up */
   var asked = false;
-  function glide(){ asked = false; var far = hero.getBoundingClientRect().bottom - window.innerWidth * .29 - btn.getBoundingClientRect().bottom, u = window.innerWidth > 860 ? Math.max(0, Math.min(1, (far - 40) / 260)) : 0; btn.style.translate = (u * u * (3 - 2 * u) * window.innerWidth * .30).toFixed(1) + 'px 0'; btn.style.visibility = window.innerHeight < 480 && far > 40 ? 'hidden' : ''; }
+  function glide(){ asked = false; var far = hero.getBoundingClientRect().bottom - window.innerWidth * .29 - btn.getBoundingClientRect().bottom, u = window.innerWidth > 860 ? Math.max(0, Math.min(1, (far - 40) / 260)) : 0; btn.style.translate = (u * u * (3 - 2 * u) * (hero.clientWidth / 2 - btn.offsetWidth / 2 - 24)).toFixed(1) + 'px 0'; btn.style.visibility = window.innerHeight < 480 && far > 40 ? 'hidden' : ''; }
   function ask(){ if (!asked) { asked = true; requestAnimationFrame(glide); } }
   addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); addEventListener('hashchange', function(){ setTimeout(ask, 60); }); addEventListener('load', ask); glide();
   [btn, pic].forEach(function(e){ ['pointerenter', 'touchstart', 'focus'].forEach(function(t){ e.addEventListener(t, load, {passive: true, once: true}); }); });
