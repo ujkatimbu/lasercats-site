@@ -55,7 +55,7 @@ ver(defter(function (&$j) use ($i, $k, $ip) {
   $t = explode('.', metin($i['jeton'] ?? '')); if (count($t) !== 3 || !hash_equals(imza($j, "$t[0].$t[1]"), $t[2])) return $son('oyun');
   /* jeton oyun baslarken verilir: gecen sure puana ve haftaya yetmeli */
   $sn = time() - (int)$t[0]; $p = is_numeric($i['puan'] ?? null) ? (int)$i['puan'] : -1; $w = is_numeric($i['hafta'] ?? null) ? (int)$i['hafta'] : 0;
-  if ($sn < 3 || $sn > 43200 || $p < 0 || $p > 15000 + $sn * 9000 || $p > 2000000 * $w || $w < 1 || $w > 1 + intdiv($sn, 105)) return $son('oyun');
+  if ($sn < 3 || $sn > 43200 || $p < 0 || $p > 15000 + $sn * 14000 || $p > 3000000 * $w || $w < 1 || $w > 1 + intdiv($sn, 105)) return $son('oyun');
   $sahip = $j['eski'][$t[1]] ?? null; if ($sahip !== null && $sahip !== $k) return $son('oyun'); if ($sahip === null) { $j['eski'][$t[1]] = $k; if (count($j['eski']) > 2000) $j['eski'] = array_slice($j['eski'], -1500, null, true); }
   $e = $j['puan'][$k] ?? null; if ($sahip === null && (!$e || $p > $e['p'])) $e = ['ad' => $ad, 'p' => $p, 'h' => $w, 'c' => empty($i['kedi']) ? 0 : 1, 'z' => time()]; elseif (!$e) return $son('oyun'); $e['ad'] = $ad; $j['puan'][$k] = $e;
   sirala($j['puan']); if (count($j['puan']) > EN_COK) $j['puan'] = array_slice($j['puan'], 0, EN_COK, true); $l = liste($j, $k); if (!$l['ben']) $l['ben'] = ['ad' => $ad, 'puan' => $e['p'], 'hafta' => $e['h'], 'kedi' => $e['c'], 'ben' => 1, 'sira' => EN_COK + 1]; return $l + ['jeton' => metin($i['jeton'])];
