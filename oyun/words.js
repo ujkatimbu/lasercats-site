@@ -37,13 +37,37 @@ en: {
   pit: 'BUDGET GAP', reel: ['SHOWREEL','OFFLINE EDIT','STORYBOARD','ON SET','POST'],
   says: ['Can we make the logo bigger?','My nephew does this too','Make it viral, but no risks','No budget, but great exposure','Is there a bluer blue?','We want brave. Not this brave','Quick call?','Will Gen Z get it?','I showed my wife. She hates it','Tomorrow is fine, right?','It\'s a five-minute job','I liked the first one better','Let\'s see a seventh option','Epic music, but royalty-free','Just let AI do it. Two minutes','Can we get a drone shot?','We\'ll fix it in post','Losing the light, one more take!','Is catering here yet?','We also need it vertical','This fits in six seconds','Emotional, but also funny','Same as the reference, but totally different','Where\'s the insight?','This will win awards','Nice idea, but why a cat?','Can it pop a bit more?','I\'m not the client, but...','Friday 6 pm, one tiny thing','The CEO had a dream about it'],
   intern: ['I brought coffee','Copies done. What\'s next?','Can I share an idea too?'],
-  perf: 'PERFECT', perfect: '20 PERFECT!', mega: 'MEGA LASER', miss: 'MISS', proof: 'LASER PROOF. JUMP!', hintPerf: '20 HITS WITHOUT A MISS = MEGA LASER',
+  perf: 'PERFECT', perfect: n => n + ' PERFECT!', mega: 'MEGA LASER', miss: 'MISS', proof: 'LASER PROOF. JUMP!', hintPerf: '20 HITS WITHOUT A MISS = MEGA LASER',
   steel: ['LEGAL','CONTRACT','NDA','TENDER','ACCOUNTING'],
   ok: ['APPROVED!','LOVE IT','DON\'T TOUCH IT','SHIP IT','GENIUS'],
   coffee: 'COFFEE!', duo: ['DOUBLE CAT POWER','ERSEL + TOLGA'], names: ['TOLGA','ERSEL'], fish: '+1 LIFE', slow: ['DEADLINE EXTENDED','EVERYBODY BREATHE'], hot: 'LASER TOO HOT', fell: 'INTO THE BUDGET GAP',
-  boss: 'LOGO', bossSay: ['Bigger!','A bit more!','Still too small!','Can\'t see it from afar!'], bossSmall: 'Where is the logo going?!', bossThrow: ['BIG','BIGGER','BIGGEST'],
-  bossIn: 'FRIDAY 5:59 PM', bossSub: 'SHRINK THE LOGO', won: 'APPROVED!', wonSub: 'THE LOGO STAYS PUT',
-  over: (d,t)=>'You made it to '+d+' '+t, overP: ['The revisions won. This time.','All nine lives went to overtime.','The file is now called FINAL_FINAL_cat_v9.'], best: 'best', newBest: 'New best!',
+  boss: 'LOGO', bossSmall: 'Where is the logo going?!', bossThrow: ['BIG','BIGGER','BIGGEST'], won: 'APPROVED!',
+  /* one for every Friday, in this order; after the fifth they start again, angrier */
+  bosses: [
+    {name: 'THE LOGO', in: 'FRIDAY 5:59 PM', sub: 'SHRINK THE LOGO', won: 'THE LOGO STAYS PUT', say: ['Bigger!','A bit more!','Still too small!','Can\'t see it from afar!']},
+    {name: 'FINAL_FINAL_v27', in: 'ONE LAST REVISION', sub: 'BURN IT. ALL OF IT', won: 'FINAL MEANS FINAL', say: ['Just one tiny tweak!','Back to version one?','Use the old headline!','I marked it all in red!','Final. Almost.'], v: ['v28 !!!','v28_REALLY_LAST']},
+    {name: 'THE DEADLINE', in: 'IT WAS DUE YESTERDAY', sub: 'JUMP WHEN IT LANDS', won: 'DELIVERED ON TIME', say: ['Tick tock!','Is it ready yet?','By 9 tomorrow!','You had a whole hour!']},
+    {name: 'THE CONFERENCE CALL', in: 'QUICK CALL? 47 PEOPLE', sub: 'FIRE WHEN THE LIGHT IS GREEN', won: 'THIS WAS AN EMAIL', say: ['Can everyone hear me?','Let\'s circle back!','Next slide, please!','Who just joined?','Let\'s take it offline!']},
+    {name: 'BUDGET CUTS', in: 'A WORD FROM FINANCE', sub: 'WATCH THE GROUND', won: 'FULL BUDGET, IN WRITING', say: ['Same film, half price!','Do we need a crew?','Snip snip!','Can the cat work free?']}
+  ],
+  muteOn: 'ON MUTE', muted: 'YOU\'RE ON MUTE!', callers: ['Sorry, I was on mute!','Joining from the car','Can you share your screen?','Hello? Hello?'], cuts: ['BUDGET -20%','BUDGET -40%','NO CATERING','NO SECOND DAY','NO MUSIC RIGHTS'],
+  /* names and lines per level */
+  perkH: 'Pick your raise', perkP: 'You beat Friday. Take one thing into next week.', perkOn: 'YOURS FROM NOW ON', blocked: 'BLOCKED!',
+  perks: {
+    multi: [['DOUBLE SHOT','TRIPLE SHOT'], ['One press fires two lasers','One press fires three lasers']],
+    pod: [['SPARE LASER','SECOND SPARE'], ['A second gun floats beside you and fires on its own','Two spare guns, both with a mind of their own']],
+    power: [['LASER POWER','MORE POWER','FULL POWER'], ['Hits harder and burns through steel words','Steel burns in four hits','Steel burns in two hits']],
+    batt: [['BIG BATTERY','BIGGER BATTERY'], ['Shots cost a third less energy','You can almost hold the button down']],
+    fuse: [['SHORT FUSE','SHORTER FUSE'], ['Mega laser after 15 clean hits','Mega laser after 11 clean hits']],
+    magnet: [['COIN MAGNET','BIG MAGNET'], ['Coins and gifts fly to you','They come from even further away']],
+    shield: [['THICK SKIN','THICKER SKIN'], ['Takes one hit for you, then recharges','Recharges almost twice as fast']],
+    life: [['LONG WEEKEND'], ['Three lives back']]
+  },
+  board: 'Who is ahead', boardNone: 'Nobody yet. Be the first.', next: 'TO BEAT:', passed: 'PASSED', lead: ['FIRST PLACE!','NOBODY IS AHEAD OF YOU'],
+  nameL: 'Your name for the high score list', save: 'Save score', nameP: 'Everybody can see the list.',
+  boardOk: n => n === 1 ? 'Saved. You are in first place!' : 'Saved. You are number '+n+'.', boardOld: (p,n) => 'Name saved. Your best is still '+p+', number '+n+'.',
+  boardErr: {ad: 'Please pick another name.', x: 'That did not go through. Try again in a moment.', dolu: 'Too many tries. Give it a few minutes.', oyun: 'This score could not be checked. Play another round and save that one.'},
+  over: (d,t,w)=>'You made it to '+(w>1?'week '+w+', ':'')+d+' '+t, overP: ['The revisions won. This time.','All nine lives went to overtime.','The file is now called FINAL_FINAL_cat_v9.'], best: 'best', newBest: 'New best!',
   s: ['points','jobs burned','ad people convinced','cat coins'], again: 'Again', mail: 'Real briefs: ', pick: 'CHOOSE YOUR CAT', as: 'Play as ', addr: ['tolga@lasercats.studio','ersel@lasercats.studio'], home: 'Back to the site',
   paused: 'Coffee break', pausedP: 'Space or the up arrow jumps, and you can press it once more in the air. X or a click fires. Steel words are laser proof, so jump them. 20 hits without a miss set off the mega laser.', pausedT: 'Tap the left side to jump, the right side to fire. Steel words are laser proof, so jump them. 20 hits without a miss set off the mega laser.', resume: 'Resume',
   aria: {snd:'Sound', pau:'Pause', cls:'Leave the game'}

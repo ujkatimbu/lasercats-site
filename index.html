@@ -779,7 +779,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 (function(){
   var root = document.documentElement, hero = document.querySelector('.hero'), pic = hero.querySelector('.hero-cat'), img = pic.querySelector('img'), btn = document.getElementById('poke'), h1 = hero.querySelector('h1'), frame = null, busy = false;
   function load(){
-    if (frame) return; frame = document.createElement('iframe'); frame.className = 'oyun'; frame.title = 'Lasercats: The Brief Burner'; frame.allow = 'autoplay'; frame.tabIndex = -1; frame.src = 'oyun/index.html?v=2026.12.26-3'; document.body.appendChild(frame);
+    if (frame) return; frame = document.createElement('iframe'); frame.className = 'oyun'; frame.title = 'Lasercats: The Brief Burner'; frame.allow = 'autoplay'; frame.tabIndex = -1; frame.src = 'oyun/index.html?v=2026.12.30-2'; document.body.appendChild(frame);
   }
   function game(){ try { return frame.contentWindow.LCEMBED } catch (e) { return null } }
   function box(){ var b = img.getBoundingClientRect(); return {x: b.left, y: b.top, w: b.width}; }

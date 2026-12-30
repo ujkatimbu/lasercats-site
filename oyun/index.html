@@ -94,6 +94,50 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
   .go:hover{background:var(--ink);color:var(--paper)}
   .go.alt{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
   .go.alt:hover{background:var(--ink)}
+  /* the raise */
+  #perk{background:rgba(5,6,3,.62)}
+  .raise{width:min(920px,100%);max-height:100%;overflow:auto;text-align:center;color:var(--paper);touch-action:auto;padding:6px}
+  .raise h2{font-size:clamp(28px,5.6vw,54px);color:var(--lime)}
+  .raise p{margin:6px 0 0;font-size:17px;font-weight:600}
+  #ks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;padding:4px 8px 10px}
+  #ks button{position:relative;background:var(--paper);color:var(--ink);border-radius:16px;padding:24px 18px 26px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:6px 6px 0 var(--lime);transition:transform .14s,background .14s;animation:deal .42s both cubic-bezier(.2,1.3,.4,1)}
+  #ks button:nth-child(1){rotate:-1.4deg}#ks button:nth-child(2){rotate:.5deg;animation-delay:.07s}#ks button:nth-child(3){rotate:1.6deg;animation-delay:.14s}
+  #ks button:hover,#ks button:focus-visible{background:var(--lime);box-shadow:6px 6px 0 var(--paper);transform:translateY(-6px);outline:none}
+  #ks svg{width:74px;height:74px;flex:none;padding:14px;border-radius:50%;background:var(--ink);fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #ks b{display:block;font-weight:900;font-stretch:116%;font-size:clamp(18px,2.1vw,23px);line-height:1.1}
+  #ks em{display:block;font-style:normal;font-weight:600;font-size:15.5px;line-height:1.35;margin-top:7px}
+  #ks i{position:absolute;top:12px;left:14px;font-style:normal;font-weight:800;font-size:14px;opacity:.55}
+  @keyframes deal{from{opacity:0;transform:translateY(60px) scale(.9)}}
+  @media (hover:none){#ks i{display:none}}
+  @media (max-width:640px){#ks{grid-template-columns:1fr;gap:14px;margin-top:18px}#ks button{flex-direction:row;text-align:left;padding:14px 16px;gap:16px}#ks svg{width:60px;height:60px;padding:12px}#ks i{display:none}}
+  @media (max-height:460px){.raise p{display:none}#ks{margin-top:10px;gap:12px}#ks button{padding:10px 12px 12px;gap:8px}#ks svg{width:48px;height:48px;padding:9px}#ks em{font-size:13.5px;margin-top:3px}#ks b{font-size:16px}}
+  /* the board */
+  #bf,#board{display:none}
+  .sheet.wide #bf:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;margin:0 0 18px}
+  #bf label{grid-column:1/-1;font-size:14px;font-weight:700}
+  #bf input{font:inherit;font-weight:800;font-size:18px;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text;width:100%}
+  #bf input:focus{outline:3px solid var(--lime);outline-offset:0}
+  #bf button{background:var(--ink);color:var(--paper)}
+  #bf button:hover{background:var(--laser)}
+  #bf button:disabled{opacity:.5}
+  #be{grid-column:1/-1;font-size:14px;font-weight:700;color:#b3140b;margin:0!important}
+  #be:empty,#bm:empty{display:none}
+  .card #bm{font-weight:800;font-size:17px;margin:0 0 16px;background:var(--lime);border-radius:10px;padding:9px 14px}
+  #board.on{display:block}
+  #board h3{font-weight:900;font-stretch:116%;font-size:20px;margin:0 0 8px}
+  #bl{list-style:none;margin:0;padding:0;font-size:16px;font-variant-numeric:tabular-nums}
+  #bl li{display:grid;grid-template-columns:26px minmax(0,1fr) auto minmax(66px,auto);gap:8px;align-items:baseline;padding:6px 10px;border-radius:8px}
+  #bl li:nth-child(odd){background:rgba(5,6,3,.055)}
+  #bl li:first-child:not(.none){background:var(--ink);color:var(--lime);font-size:18px;padding:9px 10px}
+  #bl li.me:not(:first-child){background:var(--lime)}
+  #bl i{font-style:normal;font-weight:800;opacity:.6}
+  #bl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+  #bl em{font-style:normal;font-size:13px;opacity:.65}
+  #bl strong{text-align:right;font-weight:800}
+  #bl .none{display:block}
+  .wide .card{display:grid;gap:26px 34px}
+  @media (max-width:640px){#over .card{padding:20px 20px 24px}#over .stats{margin:12px 0 14px}#over .row{gap:8px}#over .go{min-height:44px;padding:8px 16px;font-size:15px}#over #swap{order:1}#over #home{order:2}#over #mail{order:3}#again{order:0}.wide .card{gap:18px}}
+  @media (min-width:820px){.wide .card{width:min(980px,100%);grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);rotate:-.6deg;padding:34px 38px}.wide .card h2{font-size:38px}}
   @media (max-height:460px){.card{padding:18px 24px}.stats{margin:10px 0}.card h2{font-size:26px}.card p{margin-top:6px;font-size:15px}.stats{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}.stats div:first-child{grid-column:auto}.stats div:first-child b{font-size:26px}}
   </style>
   <div class="picks" id="picks" role="group"><button id="pk1" type="button"></button><button id="pk0" type="button"></button></div>
@@ -102,20 +146,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
     <button id="pau" type="button"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
     <button id="cls" type="button"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="sheet" id="over" role="dialog" aria-modal="true" aria-labelledby="oh"><div class="card">
+  <div class="sheet" id="over" role="dialog" aria-modal="true" aria-labelledby="oh"><div class="card"><div>
     <h2 class="big" id="oh"></h2><p id="op"></p><div class="stats" id="os"></div>
-    <div class="row"><button class="go" id="again" type="button"></button><a class="go alt" id="mail" href="mailto:tolga@lasercats.studio"></a><button class="go alt" id="swap" type="button"></button><button class="go alt" id="home" type="button"></button></div>
+    <form id="bf" autocomplete="off"><label for="bn" id="bnl"></label><input id="bn" name="ad" type="text" maxlength="14" enterkeyhint="done" autocapitalize="words" spellcheck="false"><button class="go" id="bs" type="submit"></button><p id="be" role="alert"></p></form><p id="bm" role="status"></p>
+    <div class="row"><button class="go" id="again" type="button"></button><a class="go alt" id="mail" href="mailto:tolga@lasercats.studio"></a><button class="go alt" id="swap" type="button"></button><button class="go alt" id="home" type="button"></button></div></div>
+    <section id="board" aria-labelledby="bh"><h3 id="bh"></h3><ol id="bl"></ol></section>
+  </div></div>
+  <div class="sheet" id="perk" role="dialog" aria-modal="true" aria-labelledby="kh"><div class="raise">
+    <h2 class="big" id="kh"></h2><p id="kp"></p><div id="ks"></div>
   </div></div>
   <div class="sheet" id="pause" role="dialog" aria-modal="true" aria-labelledby="ph"><div class="card">
     <h2 class="big" id="ph"></h2><p id="pp"></p><div class="row" style="margin-top:20px"><button class="go" id="resume" type="button"></button></div>
   </div></div>
 </div>
-<script src="words.js?v=2026.12.26-3"></script>
-<script src="rig.js?v=2026.12.26-3"></script>
-<script src="puppets.js?v=2026.12.26-3"></script>
-<script src="scene.js?v=2026.12.26-3"></script>
-<script src="cat.js?v=2026.12.26-3"></script>
-<script src="sound.js?v=2026.12.26-3"></script>
-<script src="game.js?v=2026.12.26-3"></script>
+<script src="words.js?v=2026.12.30-2"></script>
+<script src="rig.js?v=2026.12.30-2"></script>
+<script src="puppets.js?v=2026.12.30-2"></script>
+<script src="scene.js?v=2026.12.30-2"></script>
+<script src="cat.js?v=2026.12.30-2"></script>
+<script src="sound.js?v=2026.12.30-2"></script>
+<script src="game.js?v=2026.12.30-2"></script>
 </body>
 </html>
